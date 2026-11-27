@@ -12,8 +12,11 @@ if [ -f /etc/xdg/autostart/nm-applet.desktop ]; then
     sudo sh -c 'echo "Hidden=true" >> /etc/xdg/autostart/nm-applet.desktop'
 fi
 
-sudo systemctl disable NetworkManager
-sudo systemctl enable iwd
+if pacman -Qi NetworkManager &>/dev/null; then
+    sudo systemctl disable NetworkManager
+fi
+sudo systemctl enable --now iwd
+sudo systemctl enable --now systemd-networkd
 
 # configure dhcp for faster connection
 iwd_dir='/etc/iwd'
