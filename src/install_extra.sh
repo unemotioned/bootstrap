@@ -6,14 +6,10 @@ source "$script_dir/utils/utils.sh"
 
 # shellcheck disable=SC2034
 install=(
-    btop
-    discord
-    firefox
-    foot
-    gnome-clocks
     htop
+    btop
     localsend-bin
-    vscodium-bin
+    gnome-clocks
 )
 
 install_pkgs install
