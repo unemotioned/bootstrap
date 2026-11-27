@@ -22,17 +22,18 @@ chafa "${chafa_dir}"/hehe_kitty.png
 while true; do
 
     read -rp 'Reboot now? [Y/n]: ' answer
-    
-    case "${answer,,}" in
-        "" | y)
-            printf 'System will reboot now.'
-            systemctl reboot
-            ;;
-        n)
-            printf '\n'
-            chafa "${chafa_dir}"/not_hehe_kitty.png
 
-            printf 'Cancel reboot.'
-            ;;
+    case "${answer,,}" in
+    "" | y)
+        printf 'System will reboot now.'
+        systemctl reboot
+        ;;
+    n)
+        printf '\n'
+        chafa "${chafa_dir}"/not_hehe_kitty.png
+
+        printf 'Cancel reboot.'
+        break
+        ;;
     esac
 done
