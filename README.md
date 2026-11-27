@@ -144,6 +144,8 @@ Packages that can only be installed from `AUR` repository.
 - localsend-bin
 - oh-my-zsh-git
 - starship
+- ttf-d2coding-nerd
+- ttf-google-sans-flex-variable
 - vscodium-bin
 - wlogout
 - zsh-fast-syntax-highlighting
@@ -154,4 +156,3 @@ Packages that can only be installed from `AUR` repository.
 - brillo
 - tpm
 - yay
-- Google Sans Flex
