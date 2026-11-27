@@ -90,7 +90,7 @@ Packages that can be installed with `pacman`.
 - nautilus
 - neovim
 - node
-- nodejs-lts-krypton
+- nodejs
 - noto-fonts-cjk
 - noto-fonts-emoji
 - noto-fonts-extra

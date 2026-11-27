@@ -9,7 +9,7 @@ install=(
     base-devel
     lsof
     neovim
-    nodejs-lts-krypton
+    nodejs
     noto-fonts-emoji
     npm
     pnpm
