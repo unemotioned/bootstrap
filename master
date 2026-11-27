@@ -35,6 +35,7 @@ NAME='unemotioned'
 . ./src/install_firefox.sh
 . ./src/install_discord.sh
 . ./src/install_extra.sh
+. ./src/install_toofan.sh
 . ./src/install_mpv.sh
 . ./src/install_linux_headers.sh
 # . ./src/git_config.sh
