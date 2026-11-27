@@ -17,10 +17,6 @@ BASH scripts for setting up [Arch Linux](https://archlinux.org/) and
   - [AUR](#aur)
   - [Manual](#manual)
 
-## What I Learned
-
-- [Scripting](./archive/scripting.md)
-
 ---
 
 ## Run
