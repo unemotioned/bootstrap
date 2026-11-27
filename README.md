@@ -77,8 +77,6 @@ Packages that can be installed with `pacman`.
 - hyprshot
 - hyprshutdown
 - impala
-- jdk17-openjdk
-- jdk21-openjdk
 - jdk25-openjdk
 - keyd
 - lazygit
