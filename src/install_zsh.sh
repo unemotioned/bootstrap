@@ -13,9 +13,9 @@ install=(
     zsh-theme-powerlevel10k
 )
 
-zsh_path=$(which zsh)
 shell_name=$(basename "$(which zsh)")
 
 install_pkgs install
 
-change_shell "$zsh_path" "$shell_name"
+# `$ which zsh` returns "/usr/sbin/zsh" which does not work
+change_shell /usr/bin/zsh "$shell_name"
