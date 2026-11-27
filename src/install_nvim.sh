@@ -7,6 +7,7 @@ source "$script_dir/utils/utils.sh"
 # shellcheck disable=SC2034
 install=(
     base-devel
+    bun
     lsof
     neovim
     nodejs

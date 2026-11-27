@@ -137,6 +137,7 @@ Packages that can only be installed from `AUR` repository.
 
 - adobe-source-han-sans-kr-fonts
 - adobe-source-han-serif-kr-fonts
+- bun
 - catppuccin-gtk-theme-mocha
 - fish
 - localsend-bin
