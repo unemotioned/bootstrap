@@ -15,25 +15,25 @@ while true; do
 
     # $answer,,: value into all lowercase
     case "${answer,,}" in
-        # empty input defaults to YES
-        "" | y)
-            sudo reflector \
-                --save "${mirror}" \
-                --sort rate \
-                --verbose \
-                --country KR,JP \
-                --latest 10 \
-                --protocol https
+    # empty input defaults to YES
+    "" | y)
+        sudo reflector \
+            --save "${mirror}" \
+            --sort rate \
+            --verbose \
+            --country KR,JP \
+            --latest 10 \
+            --protocol https
 
-            sudo pacman -Syu --noconfirm
-            break
-            ;;
-        n)
-            echo "Skipping sort_mirrorlist.sh"
-            break
-            ;;
-        *)
-            echo "Invalid input. Please enter Y or N."
-            ;;
+        sudo pacman -Syu --noconfirm
+        break
+        ;;
+    n)
+        echo "Skipping sort_mirrorlist.sh"
+        break
+        ;;
+    *)
+        echo "Invalid input. Please enter Y or N."
+        ;;
     esac
 done
