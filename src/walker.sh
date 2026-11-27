@@ -7,7 +7,6 @@ source "$script_dir/utils/utils.sh"
 # shellcheck disable=SC2034
 install=(
     walker-bin
-    elephant-archlinuxpkgs
     elephant-bluetooth
     elephant-calc
     elephant-clipboard
