@@ -117,6 +117,7 @@ Packages that can be installed with `pacman`.
 - vim
 - waybar
 - wl-clipboard
+- wofi
 - xdg-desktop-portal
 - xdg-desktop-portal-gtk
 - xdg-desktop-portal-hyprland
