@@ -3,7 +3,7 @@
 BASH scripts for setting up [Arch Linux](https://archlinux.org/) and
 [Hyprland](https://hypr.land/) automatically for my taste.
 
-**My workflow**: `Arch` + `Hyprland` + `Kitty` + `Tmux` + `Neovim`
+**My workflow**: `Arch` + `Hyprland` + `Foot` + `Tmux` + `Neovim`
 
 ## Reference
 
@@ -28,9 +28,16 @@ BASH scripts for setting up [Arch Linux](https://archlinux.org/) and
 ```sh
 mkdir -p ~/dev
 git clone https://github.com/unemotioned/bootstrap.git ~/dev/bootstrap
-cd ~/dev/bootstrap/
-./master.sh
+cd ~/dev/bootstrap
+./master
 ```
+
+---
+
+## Limitation
+
+- Neovim must be closed manually after installing plugins
+- Fcitx5 configuration must be done manually
 
 ---
 
