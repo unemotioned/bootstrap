@@ -4,16 +4,15 @@ set -euo pipefail
 # standardize directories
 xdg-user-dirs-update
 
-mkdir -p ~/playground
-
 dirs=(
     .config
+    .config/fastfetch
     .config/foot
     .config/hypr
     .config/kitty
     .config/nvim
     .config/waybar
-    .config/fastfetch
+    .dotfiles
     .local
     .local/scripts
     Documents
@@ -21,11 +20,11 @@ dirs=(
     Pictures
     Pictures/Screenshots
     Pictures/Wallpapers
-    dotfiles
+    dev
+    playground
     playground/tistory
     repo
-    repo/tmux-tokyo-night
-    repo/tokyonight.nvim
+    zmk
 )
 
 for dir in "${dirs[@]}"; do
