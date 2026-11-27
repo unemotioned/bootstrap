@@ -25,19 +25,26 @@ clone_repo() {
     fi
 }
 
-clone_repo "$HOME" dotfiles
-
 dev="$HOME/dev"
+clone_repo "$dev" c-course
 clone_repo "$dev" dsa
 clone_repo "$dev" english-test
 clone_repo "$dev" guessing-game.rs
-clone_repo "$dev" student-grader
-clone_repo "$dev" bootstrap
 clone_repo "$dev" my-website
+clone_repo "$dev" student-grader
+clone_repo "$dev" video-jumper
 
 playground="$HOME/playground"
 clone_repo "$playground" tistory
 
 repo="$HOME/repo"
+clone_repo "$repo" stealth.nvim
 clone_repo "$repo" tmux-tokyo-night
 clone_repo "$repo" tokyonight.nvim
+
+mkdir -p ~/zmk
+gh repo clone charybdis-zmk ~/zmk
+gh repo clone corne-zmk ~/zmk
+gh repo clone tempest-zmk ~/zmk
+
+gh repo clone qmk_firmware ~/
