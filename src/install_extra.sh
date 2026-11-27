@@ -7,12 +7,12 @@ source "$script_dir/utils/utils.sh"
 # shellcheck disable=SC2034
 install=(
     btop
-    chromium
     discord
+    firefox
     foot
     gnome-clocks
+    htop
     localsend-bin
-    presenterm
     vscodium-bin
 )
 

@@ -52,7 +52,6 @@ Packages that can be installed with `pacman`.
 - bluez
 - bolt
 - btop
-- chromium
 - dhcpcd
 - discord
 - eza
@@ -60,6 +59,7 @@ Packages that can be installed with `pacman`.
 - fcitx5-configtool
 - fcitx5-hangul
 - fcitx5-im
+- firefox
 - foot
 - fprintd
 - fzf
