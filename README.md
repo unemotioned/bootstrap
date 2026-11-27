@@ -102,7 +102,6 @@ Packages that can be installed with `pacman`.
 - pipewire-audio
 - pnpm
 - power-profiles-daemon
-- presenterm
 - python-gobject
 - reflector
 - rustup
