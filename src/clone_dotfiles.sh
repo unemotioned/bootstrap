@@ -22,6 +22,8 @@ mkdir -p ~/.local/share/applications
 mkdir -p ~/Pictures/Screenshots
 mkdir -p ~/.vim
 
+rm -f .zshrc
+
 stow --restow bat
 stow --restow btop
 stow --restow fastfetch
