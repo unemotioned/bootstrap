@@ -43,8 +43,8 @@ clone_repo "$repo" tmux-tokyo-night
 clone_repo "$repo" tokyonight.nvim
 
 mkdir -p ~/zmk
-gh repo clone charybdis-zmk ~/zmk
-gh repo clone corne-zmk ~/zmk
-gh repo clone tempest-zmk ~/zmk
+gh repo clone charybdis-zmk ~/zmk/charybdis
+gh repo clone corne-zmk ~/zmk/corne
+gh repo clone tempest-zmk ~/zmk/tempest
 
-gh repo clone qmk_firmware ~/
+gh repo clone qmk_firmware ~/qmk_firmware
