@@ -30,8 +30,9 @@ cd ~/dev/bootstrap
 
 ---
 
-## Limitation
+## Limitations
 
+- TMUX plugins must be installed separately
 - Neovim must be closed manually after installing plugins
 - Fcitx5 configuration must be done manually
 
