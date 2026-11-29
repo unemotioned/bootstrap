@@ -47,7 +47,6 @@ git checkout -b dev
 - **Vim** plugins must be installed manually
 - **Neovim** must be closed manually after installing plugins
 - **Fcitx5** configuration must be done manually
-- **Toofan** will launch automatically after install
 
 ---
 
