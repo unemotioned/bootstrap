@@ -35,6 +35,7 @@ sudo pacman -Syu git hyprland noto-fonts-cjk kitty
 mkdir -p ~/dev
 git clone https://github.com/unemotioned/bootstrap.git ~/dev/bootstrap
 cd ~/dev/bootstrap
+git checkout -b dev
 ./master
 ```
 
