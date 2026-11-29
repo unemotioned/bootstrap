@@ -9,6 +9,7 @@ install=(
     xdg-desktop-portal
     xdg-desktop-portal-gtk
     xdg-desktop-portal-hyprland
+    xdg-user-dirs
 )
 
 install_pkgs install

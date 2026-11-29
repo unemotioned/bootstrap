@@ -138,6 +138,7 @@ Packages that can be installed with `pacman`.
 - xdg-desktop-portal
 - xdg-desktop-portal-gtk
 - xdg-desktop-portal-hyprland
+- xdg-user-dirs
 - yarn
 - yazi(dependencies: ffmpeg 7zip jq poppler fd ripgrep fzf zoxide resvg imagemagick)
 - zoxide
