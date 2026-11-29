@@ -12,10 +12,9 @@ fi
 
 clear -x
 
-printf '========================================='
-printf 'Installation and configuration completed.'
-printf '========================================='
-printf '\n'
+printf '=========================================\n'
+printf 'Installation and configuration completed.\n'
+printf '=========================================\n\n'
 
 chafa "${chafa_dir}"/hehe_kitty.png
 
@@ -25,14 +24,14 @@ while true; do
 
     case "${answer,,}" in
     "" | y)
-        printf 'System will reboot now.'
+        printf 'Rebooting now.\n'
         systemctl reboot
         ;;
     n)
         printf '\n'
         chafa "${chafa_dir}"/not_hehe_kitty.png
 
-        printf 'Cancel reboot.'
+        printf 'Reboot canceled.\n'
         break
         ;;
     esac
