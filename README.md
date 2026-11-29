@@ -12,6 +12,7 @@ BASH scripts for setting up [Arch Linux](https://archlinux.org/) and
 ## Table of Contents
 
 - [Run](#run)
+- [Limitations](#limitations)
 - [Packages](#packages)
   - [Pacman](#pacman)
   - [AUR](#aur)
@@ -32,10 +33,10 @@ cd ~/dev/bootstrap
 
 ## Limitations
 
-- TMUX plugins must be installed manually
-- Vim plugins must be installed manually
-- Neovim must be closed manually after installing plugins
-- Fcitx5 configuration must be done manually
+- **TMUX** plugins must be installed manually
+- **Vim** plugins must be installed manually
+- **Neovim** must be closed manually after installing plugins
+- **Fcitx5** configuration must be done manually
 
 ---
 
@@ -49,7 +50,7 @@ cd ~/dev/bootstrap
 Packages that can be installed with `pacman`.
 
 <details>
-  <summary><b>Click to expand</b></summary>
+  <summary><b>Expand</b></summary>
 
 - base-devel
 - bat
