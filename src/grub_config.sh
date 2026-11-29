@@ -28,4 +28,10 @@ for key in "${!options[@]}"; do
     fi
 done
 
+grub_menu="/etc/grub.d"
+menu_item="31_efi_bootnext"
+if [[ -f "$grub_menu/$menu_item" ]]; then
+    sudo chmod -x "$grub_menu/$menu_item"
+fi
+
 sudo grub-mkconfig -o /boot/grub/grub.cfg
