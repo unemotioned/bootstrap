@@ -5,7 +5,7 @@ script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 master_dir="$(cd "${script_dir}/.." && pwd)"
 
 repo="$HOME/repo"
-bril="$repo/brillo"
+brillo="$repo/brillo"
 
 if pacman -Qi brillo &>/dev/null; then
     exit 0
@@ -14,12 +14,12 @@ fi
 # install brillo dependency
 sudo pacman -S --noconfirm --needed go-md2man
 
-if [ ! -d "$bril" ]; then
+if [ ! -d "$brillo" ]; then
     mkdir -p "$repo"
-    git clone https://gitlab.com/cameronnemo/brillo.git "$repo"
+    git clone https://gitlab.com/cameronnemo/brillo.git "$brillo"
 fi
 
-cd "$bril"
+cd "$brillo"
 sudo make install.setgid
 
 if pacman -Qi brightnessctl &>/dev/null; then
