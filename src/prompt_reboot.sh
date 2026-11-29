@@ -10,8 +10,6 @@ if ! command -v chafa &>/dev/null; then
     sudo pacman -S --noconfirm chafa
 fi
 
-clear -x
-
 printf '=========================================\n'
 printf 'Installation and configuration completed.\n'
 printf '=========================================\n\n'
@@ -28,9 +26,8 @@ while true; do
         systemctl reboot
         ;;
     n)
-        printf '\n'
+        clear -x
         chafa "${chafa_dir}"/not_hehe_kitty.png
-
         printf 'Reboot canceled.\n'
         break
         ;;

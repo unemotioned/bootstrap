@@ -65,4 +65,5 @@ NAME='unemotioned'
 . ./src/remove_bash_files.sh
 . ./src/remove_orphaned.sh
 
+. ./src/prompt_limitations.sh
 . ./src/prompt_reboot.sh
