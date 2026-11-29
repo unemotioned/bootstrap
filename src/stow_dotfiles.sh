@@ -4,8 +4,9 @@ set -euo pipefail
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 master_dir="$(cd "${script_dir}/.." && pwd)"
 
-dot_dir="$HOME/.dotfiles"
+sudo pacman -S --noconfirm --needed stow
 
+dot_dir="$HOME/.dotfiles"
 if [ ! -d "$dot_dir" ]; then
     git clone https://github.com/unemotioned/dotfiles.git "$dot_dir"
 fi
