@@ -1,8 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-sudo pacman -S --noconfirm --needed github-cli
-
 clone_repo() {
     local dest="$1"
     local repo="$2"

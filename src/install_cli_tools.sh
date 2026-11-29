@@ -13,7 +13,6 @@ install=(
     fzf
     git
     git-delta
-    github-cli
     lazygit
     man-db
     man-pages
