@@ -8,20 +8,15 @@ repo="$HOME/repo"
 bril="$repo/brillo"
 
 if pacman -Qi brillo &>/dev/null; then
-    echo 'brillo already installed'
     exit 0
 fi
 
-# install dependency
+# install brillo dependency
 sudo pacman -S --noconfirm --needed go-md2man
 
-mkdir -p "$repo"
-cd "$repo"
-
-if [ -d "$bril" ]; then
-    echo "brillo already cloned"
-else
-    git clone https://gitlab.com/cameronnemo/brillo.git
+if [ ! -d "$bril" ]; then
+    mkdir -p "$repo"
+    git clone https://gitlab.com/cameronnemo/brillo.git "$repo"
 fi
 
 cd "$bril"

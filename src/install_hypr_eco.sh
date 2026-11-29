@@ -17,6 +17,7 @@ install=(
     waybar
     wl-clipboard
     wlogout
+    wofi
 )
 
 install_pkgs install

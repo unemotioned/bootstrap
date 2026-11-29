@@ -15,7 +15,6 @@ declare -A options=(
 
 sudo pacman -S --noconfirm --needed os-prober ntfs-3g
 
-# create backup file
 sudo cp -a -- "$grub" "$grub.bak"
 
 for key in "${!options[@]}"; do

@@ -10,8 +10,6 @@ if [ ! -d "$dot_dir" ]; then
     git clone https://github.com/unemotioned/dotfiles.git "$dot_dir"
 fi
 
-cd "$dot_dir"
-
 rm -rf ~/.config/hypr
 rm -rf ~/.config/kitty
 rm -rf ~/.local/share/applications
@@ -20,7 +18,7 @@ mkdir -p ~/.local/share/applications
 mkdir -p ~/Pictures/Screenshots
 mkdir -p ~/.vim
 
-rm -f .zshrc
+cd "$dot_dir"
 
 stow --restow bat
 stow --restow btop

@@ -7,5 +7,5 @@ yay -S --noconfirm --needed vim
 # install vim-plug
 curl -fLo ~/.vim/autoload/plug.vim --create-dirs https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
 
-# install coc-sh dependencies
+# coc-sh dependencies
 yay -S --noconfirm --needed shellcheck shfmt

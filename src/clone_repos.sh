@@ -8,17 +8,11 @@ clone_repo() {
 
     mkdir -p "$dest"
 
-    if [[ -d "$target/.git" ]]; then
-        echo "$repo already cloned, skipping"
-    else
-        echo "Cloning $repo into $dest..."
+    if [[ ! -d "$target/.git" ]]; then
         gh repo clone "$NAME/$repo" "$target"
     fi
 
-    if git -C "$target" show-ref --verify --quiet refs/heads/dev; then
-        echo "dev branch already exists for $repo, skipping"
-    else
-        echo "Creating dev branch for $repo..."
+    if ! git -C "$target" show-ref --verify --quiet refs/heads/dev; then
         git -C "$target" checkout -b dev
     fi
 }
@@ -40,9 +34,11 @@ clone_repo "$repo" stealth.nvim
 clone_repo "$repo" tmux-tokyo-night
 clone_repo "$repo" tokyonight.nvim
 
-mkdir -p ~/zmk
-gh repo clone charybdis-zmk ~/zmk/charybdis
-gh repo clone corne-zmk ~/zmk/corne
-gh repo clone tempest-zmk ~/zmk/tempest
+zmk_dir="$HOME/zmk"
+clone_repo "$zmk_dir" charybdis-zmk
+clone_repo "$zmk_dir" corne-zmk
+clone_repo "$zmk_dir" tempest-zmk
 
-gh repo clone qmk_firmware ~/qmk_firmware
+if [ ! -d "$HOME/qmk_firmware" ]; then
+    gh repo clone qmk_firmware "$HOME/qmk_firmware"
+fi

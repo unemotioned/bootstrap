@@ -6,13 +6,11 @@ source "$script_dir/utils/utils.sh"
 
 # shellcheck disable=SC2034
 install=(
-    bolt
-    pavucontrol
-    pipewire-audio
-    pipewire-pulse
-    sof-firmware
+    nodejs
+    npm
+    pnpm
+    yarn
+    bun
 )
 
 install_pkgs install
-
-systemctl --user enable pipewire pipewire-pulse wireplumber

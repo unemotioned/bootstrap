@@ -1,9 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# standardize directories
-xdg-user-dirs-update
-
 dirs=(
     .config
     .config/fastfetch

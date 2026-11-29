@@ -6,18 +6,11 @@ source "$script_dir/utils/utils.sh"
 
 # shellcheck disable=SC2034
 install=(
-    base-devel
-    bun
-    lsof
     neovim
-    nodejs
-    noto-fonts-emoji
-    npm
-    pnpm
-    tree-sitter-cli
-    unzip
-    wl-clipboard
-    yarn
+    base-devel
+    lsof            # opencode
+    tree-sitter-cli # treesitter
+    unzip           # mason
 )
 
 install_pkgs install

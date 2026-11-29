@@ -11,12 +11,21 @@ BASH scripts for setting up [Arch Linux](https://archlinux.org/) and
 
 ## Table of Contents
 
+- [Prerequisite](#prerequisite)
 - [Run](#run)
 - [Limitations](#limitations)
 - [Packages](#packages)
-  - [Pacman](#pacman)
+  - [Core/Extra](#coreextra)
   - [AUR](#aur)
   - [Manual](#manual)
+
+---
+
+## Prerequisite
+
+```sh
+sudo pacman -Syu git hyprland noto-fonts-cjk kitty
+```
 
 ---
 
@@ -37,6 +46,7 @@ cd ~/dev/bootstrap
 - **Vim** plugins must be installed manually
 - **Neovim** must be closed manually after installing plugins
 - **Fcitx5** configuration must be done manually
+- **Toofan** will launch automatically after install
 
 ---
 
@@ -45,7 +55,7 @@ cd ~/dev/bootstrap
 - `--noconfirm`: skip confirmation prompts
 - `--needed`: skip if already up-to-date
 
-### Pacman
+### Core/Extra
 
 Packages that can be installed with `pacman`.
 
@@ -69,7 +79,6 @@ Packages that can be installed with `pacman`.
 - foot
 - fprintd
 - fzf
-- git
 - git-delta
 - github-cli
 - gnome-clocks
@@ -135,7 +144,7 @@ Packages that can be installed with `pacman`.
 - zsh-autosuggestions
 - zsh-history-substring-search
 
-[Back to Pacman Header](#pacman)
+[Back to Core/Extra Header](#coreextra)
 
 </details>
 

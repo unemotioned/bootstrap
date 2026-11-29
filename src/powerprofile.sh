@@ -13,5 +13,4 @@ mode='performance' # power-saver | balanced | performance
 
 if [ ! "$status" = "$mode" ]; then
     powerprofilesctl set "$mode"
-    echo 'power-profiles-daemon is now set to "Performance" mode'
 fi

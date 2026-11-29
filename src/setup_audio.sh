@@ -6,11 +6,13 @@ source "$script_dir/utils/utils.sh"
 
 # shellcheck disable=SC2034
 install=(
-    xdg-desktop-portal
-    xdg-desktop-portal-gtk
-    xdg-desktop-portal-hyprland
+    bolt # audio out by thunderbolt
+    pavucontrol
+    pipewire-audio
+    pipewire-pulse
+    sof-firmware
 )
 
 install_pkgs install
 
-systemctl --user enable xdg-desktop-portal xdg-desktop-portal-gtk xdg-desktop-portal-hyprland
+systemctl --user enable pipewire pipewire-pulse wireplumber

@@ -5,16 +5,16 @@ script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 master_dir="$(cd "${script_dir}/.." && pwd)"
 asset_dir="$master_dir/assets"
 
-sudo pacman -S --noconfirm --needed impala iwd dhcpcd
-
-# disable auto start
-if [ -f /etc/xdg/autostart/nm-applet.desktop ]; then
-    sudo sh -c 'echo "Hidden=true" >> /etc/xdg/autostart/nm-applet.desktop'
+if pacman -Qi network-manager-applet &>/dev/null; then
+    sudo pacman -Rns network-manager-applet
 fi
 
 if pacman -Qi NetworkManager &>/dev/null; then
-    sudo systemctl disable NetworkManager
+    sudo pacman -Rns networkmanager
 fi
+
+sudo pacman -S --noconfirm --needed dhcpcd iwd impala
+
 sudo systemctl enable --now iwd
 sudo systemctl enable --now systemd-networkd
 

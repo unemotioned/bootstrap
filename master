@@ -3,52 +3,65 @@ set -euo pipefail
 
 NAME='unemotioned'
 
+# Linux
 . ./src/powerprofile.sh
 . ./src/pacman_config.sh
-. ./src/grub_config.sh
-. ./src/sort_mirrorlist.sh
-. ./src/ly.sh
-. ./src/install_yay.sh
+. ./src/sort_mirrors.sh
 . ./src/paccache.sh
+. ./src/yay_install.sh
+. ./src/grub_config.sh
+. ./src/install_ly.sh
+. ./src/install_linux_headers.sh
+. ./src/install_bluetooth.sh
+
+# Desktop
+. ./src/setup_audio.sh
 . ./src/install_brillo.sh
-. ./src/audio_setup.sh
 . ./src/install_fcitx.sh
 . ./src/install_keyd.sh
-. ./src/hypr_eco.sh
-. ./src/wofi.sh
-. ./src/walker.sh
-. ./src/desktop_portal.sh
+. ./src/install_setup_fprint.sh
+. ./src/install_hypr_eco.sh
+. ./src/install_walker.sh
+. ./src/install_fonts.sh
+. ./src/install_desktop_portal.sh
+. ./src/install_nautilus.sh
+. ./src/install_firefox.sh
+. ./src/install_discord.sh
+. ./src/install_mpv.sh
+. ./src/install_extra.sh
+
+# Development
 . ./src/install_go.sh
 . ./src/install_java.sh
 . ./src/install_rust.sh
-. ./src/install_cli_tools.sh
-. ./src/install_zsh.sh
-# . ./src/starship.sh
-# . ./src/install_fish.sh
-. ./src/install_yazi.sh
-. ./src/vim.sh
-. ./src/install_nvim.sh
-. ./src/install_fonts.sh
-. ./src/install_nautilus.sh
-. ./src/install_foot.sh
+. ./src/install_node.sh
+. ./src/install_bun.sh
 . ./src/install_vscodium.sh
-. ./src/install_firefox.sh
-. ./src/install_discord.sh
-. ./src/install_extra.sh
-. ./src/install_toofan.sh
-. ./src/install_mpv.sh
-. ./src/install_linux_headers.sh
-# . ./src/git_config.sh
-. ./src/gh_setup.sh
+
 . ./src/clone_dotfiles.sh
-. ./src/start_nvim.sh
 . ./src/clone_repos.sh
-. ./src/zoxide_add.sh
-. ./src/install_opencode.sh
+
+# Terminal
+. ./src/install_foot.sh
 . ./src/install_tmux.sh
-. ./src/fprint_setup.sh
+# . ./src/install_fish.sh
+# . ./src/install_starship.sh
+. ./src/install_zsh.sh
+. ./src/install_cli_tools.sh
+. ./src/zoxide_add.sh
+. ./src/install_vim.sh
+. ./src/install_nvim.sh
+. ./src/launch_nvim.sh
+# . ./src/config_git.sh
+. ./src/install_gh.sh
+. ./src/install_opencode.sh
+. ./src/install_lazygit.sh
+. ./src/install_yazi.sh
+. ./src/install_fastfetch.sh
+. ./src/install_toofan.sh
+
+# QoE
 . ./src/network_setup.sh
-. ./src/bluetooth_setup.sh
 . ./src/remove_bash_files.sh
 . ./src/remove_orphaned.sh
 

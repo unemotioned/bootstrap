@@ -68,20 +68,16 @@ function register_this {
     done
 }
 
-function skip {
-    echo 'Skipping finger print registration.'
-}
-
-# Entry point
 clear -x
 while true; do
-    read -rp 'Do you have to have your hands registered as lethal weapons? [Y/n]: ' answer # Breaking Bad Season 4
+    # Breaking Bad Season 4
+    read -rp 'Do you have to have your hands registered as lethal weapons? [Y/n]: ' answer
 
     if [ "${answer,,}" = y ] || [ -z "$answer" ]; then
         register_this
         break
     elif [ "${answer,,}" = n ]; then
-        skip
+        echo 'Skipping finger print registration...'
         break
     else
         echo 'Answer in yes or no'

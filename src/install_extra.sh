@@ -6,8 +6,6 @@ source "$script_dir/utils/utils.sh"
 
 # shellcheck disable=SC2034
 install=(
-    htop
-    btop
     localsend-bin
     gnome-clocks
 )
