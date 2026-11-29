@@ -58,7 +58,7 @@ NAME='unemotioned'
 
 . ./src/clone_repos.sh
 . ./src/stow_dotfiles.sh
-. ./src/launch_nvim.sh
+# . ./src/launch_nvim.sh
 
 # QoE
 . ./src/network_setup.sh
