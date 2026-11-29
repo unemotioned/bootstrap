@@ -16,4 +16,6 @@ install=(
 install_pkgs install
 
 # `$ which zsh` returns "/usr/sbin/zsh" which does not work
-chsh -s /usr/bin/zsh
+if [[ "$SHELL" != "/usr/bin/zsh" ]]; then
+    chsh -s /usr/bin/zsh
+fi
