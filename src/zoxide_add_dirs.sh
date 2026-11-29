@@ -18,6 +18,7 @@ dirs=(
     Pictures/Screenshots
     Pictures/Wallpapers
     dev
+    dev/bootstrap
     playground
     playground/tistory
     repo

@@ -37,7 +37,7 @@ NAME='unemotioned'
 # . ./src/install_starship.sh
 . ./src/install_zsh.sh
 . ./src/install_cli_tools.sh
-. ./src/zoxide_add.sh
+. ./src/zoxide_add_dirs.sh
 . ./src/install_vim.sh
 . ./src/install_nvim.sh
 # . ./src/config_git.sh
