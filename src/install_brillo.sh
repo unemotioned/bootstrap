@@ -14,7 +14,7 @@ fi
 # install brillo dependency
 sudo pacman -S --noconfirm --needed go-md2man
 
-if [ ! -d "$brillo" ]; then
+if [[ ! -d "$brillo" ]]; then
     mkdir -p "$repo"
     git clone https://gitlab.com/cameronnemo/brillo.git "$brillo"
 fi

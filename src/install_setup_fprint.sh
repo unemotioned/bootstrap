@@ -73,10 +73,10 @@ while true; do
     # Breaking Bad Season 4
     read -rp 'Do you have to have your hands registered as lethal weapons? [Y/n]: ' answer
 
-    if [ "${answer,,}" = y ] || [ -z "$answer" ]; then
+    if [[ "${answer,,}" = y ]] || [[ -z "$answer" ]]; then
         register_this
         break
-    elif [ "${answer,,}" = n ]; then
+    elif [[ "${answer,,}" = n ]]; then
         echo 'Skipping finger print registration...'
         break
     else

@@ -14,15 +14,15 @@ asset_dir="$master_dir/assets"
 
 sudo mkdir -p "$keyd_dir"
 
-if [ ! -f "$all" ]; then
+if [[ ! -f "$all" ]]; then
     sudo cp "$asset_dir/keyd/all.conf" "$keyd_dir"
 fi
 
-if [ ! -f "$ball" ]; then
+if [[ ! -f "$ball" ]]; then
     sudo cp "$asset_dir/keyd/ball.conf" "$keyd_dir"
 fi
 
-if [ ! -f "$kb" ]; then
+if [[ ! -f "$kb" ]]; then
     sudo cp "$asset_dir/keyd/kb.conf" "$keyd_dir"
 fi
 

@@ -13,7 +13,7 @@ sudo pacman -S --noconfirm --needed base-devel
 mkdir -p "$repo"
 
 # Clone yay AUR helper source if not already present
-if [ ! -d "$yay" ]; then
+if [[ ! -d "$yay" ]]; then
     cd "$repo"
     git clone https://aur.archlinux.org/yay.git
 fi

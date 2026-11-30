@@ -18,7 +18,7 @@ clone_repo() {
 }
 
 dot_dir="$HOME/.dotfiles"
-if [ ! -d "$dot_dir/.git" ]; then
+if [[ ! -d "$dot_dir/.git" ]]; then
     gh repo clone dotfiles "$dot_dir"
 fi
 

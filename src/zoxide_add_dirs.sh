@@ -28,7 +28,7 @@ dirs=(
 for dir in "${dirs[@]}"; do
     path="$HOME/$dir"
 
-    if [ -d "$path" ]; then
+    if [[ -d "$path" ]]; then
         zoxide add "$path"
         echo "Added '$path' to zoxide."
     else
