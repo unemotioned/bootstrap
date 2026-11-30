@@ -12,19 +12,19 @@ function register_this {
 
         finger=''
         while true; do
-            echo -e 'Which finger to register?\n'
+            printf 'Which finger to register?\n\n'
 
-            echo 'a: left-little-finger'
-            echo 's: left-ring-finger'
-            echo 'd: left-middle-finger'
-            echo 'f: left-index-finger'
-            echo -e 'g: left-thumb\n'
+            printf 'a: left-little-finger\n'
+            printf 's: left-ring-finger\n'
+            printf 'd: left-middle-finger\n'
+            printf 'f: left-index-finger\n'
+            printf 'g: left-thumb\n\n'
 
-            echo 'h: right-thumb'
-            echo 'j: right-index-finger'
-            echo 'k: right-middle-finger'
-            echo 'l: right-ring-finger'
-            echo -e ';: right-little-finger\n'
+            printf 'h: right-thumb\n'
+            printf 'j: right-index-finger\n'
+            printf 'k: right-middle-finger\n'
+            printf 'l: right-ring-finger\n'
+            printf ';: right-little-finger\n\n'
             read -rp 'Choose wisely: ' answer
 
             case "$answer" in
@@ -39,18 +39,18 @@ function register_this {
             l) finger='right-ring-finger' ;;
             ';') finger='right-little-finger' ;;
             *)
-                echo "Invalid selection: $answer"
+                printf '%s\n' "Invalid selection: $answer"
                 continue
                 ;;
             esac
             break
         done
 
-        echo "You've chosen: $finger"
+        printf '%s\n' "You've chosen: $finger"
 
         # register fingerprint
         sudo fprintd-enroll -f "$finger" "$USER"
-        echo ''
+        printf '\n'
         # check
         sudo fprintd-verify -f "$finger" "$USER" || true
 
@@ -61,7 +61,7 @@ function register_this {
             elif [ "${answer,,}" = n ] || [ -z "$answer" ]; then
                 break 2
             else
-                echo "It's a simple question."
+                printf "It's a simple question.\n"
             fi
         done
 
@@ -77,9 +77,9 @@ while true; do
         register_this
         break
     elif [[ "${answer,,}" = n ]]; then
-        echo 'Skipping finger print registration...'
+        printf 'Skipping finger print registration...\n'
         break
     else
-        echo 'Answer in yes or no'
+        printf 'Answer in YES or NO\n'
     fi
 done

@@ -31,7 +31,7 @@ sudo cp "$asset_dir/iwd/20-wired.network" "$network_dir"
 if ! ping -c 1 -W 1 8.8.8.8 &>/dev/null; then
     read -r -p "Wi-Fi SSID: " ssid
     read -r -sp "Wi-Fi PW: " password
-    echo
+    printf '\n'
 
     device=$(iwctl device list | awk '/wlan/ {print $2; exit}')
     iwctl --passphrase="$password" station "$device" connect "$ssid"

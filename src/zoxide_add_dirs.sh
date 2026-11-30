@@ -30,8 +30,8 @@ for dir in "${dirs[@]}"; do
 
     if [[ -d "$path" ]]; then
         zoxide add "$path"
-        echo "Added '$path' to zoxide."
+        printf '%s\n' "Added '$path' to zoxide."
     else
-        echo "'$path' does not exists."
+        printf '%s\n' "'$path' does not exists."
     fi
 done

@@ -29,11 +29,11 @@ while true; do
         break
         ;;
     n)
-        echo "Skipping sort_mirrorlist.sh"
+        printf 'Skip soring mirror list ...\n'
         break
         ;;
     *)
-        echo "Invalid input. Please enter Y or N."
+        printf 'Answer in YES or NO\n'
         ;;
     esac
 done
