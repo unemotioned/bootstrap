@@ -7,6 +7,7 @@ fi
 
 mirror='/etc/pacman.d/mirrorlist'
 
+clear -x
 while true; do
     # -r: do not escape backslash
     # -p: prompt with no new line before read

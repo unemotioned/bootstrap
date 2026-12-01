@@ -6,11 +6,9 @@ if ! pacman -Qi fprintd &>/dev/null; then
 fi
 
 function register_this {
-    clear -x
-
     while true; do
-
         finger=''
+
         while true; do
             printf 'Which finger to register?\n\n'
 
