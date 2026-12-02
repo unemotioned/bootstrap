@@ -30,7 +30,7 @@ while true; do
         break
         ;;
     n)
-        printf 'Skip soring mirror list ...\n'
+        printf 'Skip sorting mirror list ...\n'
         break
         ;;
     *)
