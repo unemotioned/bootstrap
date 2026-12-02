@@ -1,9 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if ! pacman -Qi fprintd &>/dev/null; then
-    sudo pacman -S --noconfirm fprintd
-fi
+sudo pacman -S --noconfirm --needed fprintd
 
 function register_this {
     while true; do
