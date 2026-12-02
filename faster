@@ -1,0 +1,532 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# TODO: Document faster script in README.md
+
+script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# ===================
+# === Preparation ===
+# ===================
+
+sudo pacman -S --noconfirm --needed power-profiles-daemon python-gobject
+sudo pacman -S --noconfirm --needed reflector
+sudo pacman -S --noconfirm --needed base-devel
+
+# === Power Profiles Daemon ===
+status="$(powerprofilesctl get)"
+mode='performance' # power-saver | balanced | performance
+
+if ! systemctl is-enabled --quiet power-profiles-daemon; then
+    sudo systemctl enable --now power-profiles-daemon
+fi
+
+if [[ ! "$status" = "$mode" ]]; then
+    powerprofilesctl set "$mode"
+fi
+
+# === Sort Mirrors ===
+mirror='/etc/pacman.d/mirrorlist'
+
+clear -x
+while true; do
+    read -rp 'Sort mirrorlist? [Y/n]: ' answer
+
+    case "${answer,,}" in
+    "" | y)
+        sudo reflector \
+            --save "${mirror}" \
+            --sort rate \
+            --verbose \
+            --country KR,JP \
+            --latest 10 \
+            --protocol https
+
+        sudo pacman -Syu --noconfirm
+        break
+        ;;
+    n)
+        printf 'Skip sorting mirror list ...\n'
+        break
+        ;;
+    *)
+        printf 'Answer in YES or NO\n'
+        ;;
+    esac
+done
+
+# === Pacman ===
+file='/etc/pacman.conf'
+
+if grep -q '^#Color' "file"; then
+    sudo sed -i 's/^#Color/Color/' "$file"
+fi
+
+if ! grep -q '^ILoveCandy' "$file"; then
+    sudo sed -i '/^Color/a ILoveCandy' "$file"
+fi
+
+# === Yay ===
+repo="$HOME/repo"
+yay="$repo/yay"
+
+mkdir -p "$repo"
+if [[ ! -d "$yay" ]]; then
+    cd "$repo"
+
+    git clone https://aur.archlinux.org/yay.git
+    makepkg -si --noconfirm
+
+    cd "$script_dir"
+fi
+
+yay
+
+# ==========================
+# === Install Everything ===
+# ==========================
+install_pkgs() {
+    local -n pkgs="$1"
+
+    yay --noconfirm --needed "${pkgs[@]}"
+}
+
+# TODO: Install everything
+install=()
+
+install_pkgs install
+
+# ==============
+# === Setups ===
+# ==============
+
+# === GRUB ===
+grub="/etc/default/grub"
+grub_menu="/etc/grub.d"
+menu_item="31_efi_bootnext"
+
+declare -A options=(
+    [GRUB_DEFAULT]=saved
+    [GRUB_GFXMODE]=640x480
+    [GRUB_DISABLE_LINUX_UUID]=true
+    [GRUB_DISABLE_RECOVERY]=true
+    [GRUB_SAVEDEFAULT]=true
+    [GRUB_DISABLE_SUBMENU]=true
+    [GRUB_DISABLE_OS_PROBER]=false
+)
+
+sudo cp -a -- "$grub" "$grub.bak"
+
+for key in "${!options[@]}"; do
+    value="${options[$key]}"
+    pattern="^[[:blank:]]*#?[[:blank:]]*${key}[[:blank:]]*="
+
+    if sudo grep -Eq "$pattern" "$grub"; then
+        sudo sed -Ei "s|${pattern}.*|${key}=${value}|" "$grub"
+    else
+        printf '%s=%s\n' "$key" "$value" | sudo tee -a "$grub" >/dev/null
+    fi
+done
+
+if [[ -f "$grub_menu/$menu_item" ]]; then
+    sudo chmod -x "$grub_menu/$menu_item"
+fi
+
+sudo grub-mkconfig -o /boot/grub/grub.cfg
+
+# === Paccache ===
+sudo systemctl enable paccache.timer
+
+# === LY ===
+sudo systemctl enable ly@tty2.service
+sudo systemctl disable getty@tty2.service
+
+# === Pipewire ===
+systemctl --user enable pipewire pipewire-pulse wireplumber
+
+# === Brillo ===
+repo="$HOME/repo"
+brillo="$repo/brillo"
+
+if [[ ! -d "$brillo" ]]; then
+    mkdir -p "$repo"
+    git clone https://gitlab.com/cameronnemo/brillo.git "$brillo"
+fi
+
+if pacman -Qi brillo &>/dev/null; then
+    cd "$brillo"
+    sudo make install.setgid
+    cd "$script_dir"
+fi
+
+# === KeyD ===
+keyd_dir='/etc/keyd'
+all="$keyd_dir/all.conf"
+ball="$keyd_dir/ball.conf"
+kb="$keyd_dir/kb.conf"
+
+asset_dir="$script_dir/assets"
+
+sudo mkdir -p "$keyd_dir"
+
+if [[ ! -f "$all" ]]; then
+    sudo cp "$asset_dir/keyd/all.conf" "$keyd_dir"
+fi
+
+if [[ ! -f "$ball" ]]; then
+    sudo cp "$asset_dir/keyd/ball.conf" "$keyd_dir"
+fi
+
+if [[ ! -f "$kb" ]]; then
+    sudo cp "$asset_dir/keyd/kb.conf" "$keyd_dir"
+fi
+
+if ! systemctl is-active --quiet keyd; then
+    sudo systemctl enable keyd
+fi
+
+# === Hyprpolkit ===
+systemctl --user enable --now hyprpolkitagent.service
+
+# === Font Cache ===
+fc-cache -fv
+
+# === Desktop Portal ===
+systemctl --user enable xdg-desktop-portal xdg-desktop-portal-gtk xdg-desktop-portal-hyprland
+xdg-user-dirs-update
+
+# === TMUX ===
+tpm_dir="$HOME/.tmux/plugins/tpm"
+
+if [[ ! -d "$tpm_dir" ]]; then
+    git clone https://github.com/tmux-plugins/tpm "$tpm_dir"
+fi
+
+# === ZSH ===
+zsh="/usr/bin/zsh"
+if [[ "$SHELL" != "$zsh" ]]; then
+    chsh -s "$zsh"
+fi
+
+# === Zoxide ===
+dirs=(
+    .config
+    .config/fastfetch
+    .config/foot
+    .config/hypr
+    .config/kitty
+    .config/nvim
+    .config/waybar
+    .dotfiles
+    .local
+    .local/scripts
+    Documents
+    Downloads
+    Pictures
+    Pictures/Screenshots
+    Pictures/Wallpapers
+    dev
+    dev/bootstrap
+    playground
+    playground/tistory
+    repo
+    zmk
+)
+
+for dir in "${dirs[@]}"; do
+    path="$HOME/$dir"
+
+    if [[ -d "$path" ]]; then
+        zoxide add "$path"
+        printf '%s\n' "Added '$path' to zoxide."
+    else
+        printf '%s\n' "'$path' does not exists."
+    fi
+done
+
+# ==========================
+# === Interaction Needed ===
+# ==========================
+
+# === Fprint ===
+function register_this {
+    while true; do
+        finger=''
+
+        while true; do
+            printf 'Which finger to register?\n\n'
+
+            printf 'a: left-little-finger\n'
+            printf 's: left-ring-finger\n'
+            printf 'd: left-middle-finger\n'
+            printf 'f: left-index-finger\n'
+            printf 'g: left-thumb\n\n'
+
+            printf 'h: right-thumb\n'
+            printf 'j: right-index-finger\n'
+            printf 'k: right-middle-finger\n'
+            printf 'l: right-ring-finger\n'
+            printf ';: right-little-finger\n\n'
+            read -rp 'Choose wisely: ' answer
+
+            case "$answer" in
+            a) finger='left-little-finger' ;;
+            s) finger='left-ring-finger' ;;
+            d) finger='left-middle-finger' ;;
+            f) finger='left-index-finger' ;;
+            g) finger='left-thumb' ;;
+            h) finger='right-thumb' ;;
+            j) finger='right-index-finger' ;;
+            k) finger='right-middle-finger' ;;
+            l) finger='right-ring-finger' ;;
+            ';') finger='right-little-finger' ;;
+            *)
+                printf '%s\n' "Invalid selection: $answer"
+                continue
+                ;;
+            esac
+            break
+        done
+        printf '%s\n' "You've chosen: $finger"
+
+        sudo fprintd-enroll -f "$finger" "$USER"
+        sudo fprintd-verify -f "$finger" "$USER" || true
+
+        while true; do
+            read -rp "Register another finger? [y/N]: " answer
+            if [ "${answer,,}" = y ]; then
+                break
+            elif [ "${answer,,}" = n ] || [ -z "$answer" ]; then
+                break 2
+            else
+                printf 'Answer in YES or NO\n'
+            fi
+        done
+
+    done
+}
+
+clear -x
+while true; do
+    read -rp 'Do you have to have your hands registered as lethal weapons? [Y/n]: ' answer
+
+    if [[ "${answer,,}" = y ]] || [[ -z "$answer" ]]; then
+        register_this
+        break
+    elif [[ "${answer,,}" = n ]]; then
+        printf 'Skipping fprint ...\n'
+        break
+    else
+        printf 'Answer in YES or NO\n'
+    fi
+done
+
+# === Github ===
+if ! gh auth status &>/dev/null; then
+    clear -x
+    gh auth login
+fi
+
+# === Opencode ===
+clear -x
+while true; do
+    read -rp 'Add opencode provider? [Y/n]: ' answer
+
+    if [[ "${answer,,}" = y ]] || [[ -z "$answer" ]]; then
+        opencode auth login
+        break
+    elif [[ "${answer,,}" = n ]]; then
+        printf 'Skipping opencode setup ...\n'
+        break
+    else
+        printf 'Answer in YES or NO\n'
+    fi
+done
+
+# === Clone Repos ===
+clone_repo() {
+    local dest="$1"
+    local repo="$2"
+    local target="$dest/$repo"
+
+    mkdir -p "$dest"
+
+    if [[ ! -d "$target/.git" ]]; then
+        gh repo clone "$NAME/$repo" "$target"
+    fi
+
+    if ! git -C "$target" show-ref --verify --quiet refs/heads/dev; then
+        git -C "$target" checkout -b dev
+    fi
+}
+
+dot_dir="$HOME/.dotfiles"
+if [[ ! -d "$dot_dir/.git" ]]; then
+    gh repo clone dotfiles "$dot_dir"
+fi
+
+if ! git -C "$dot_dir" show-ref --verify --quiet refs/heads/dev; then
+    git -C "$dot_dir" checkout -b dev
+fi
+
+dev="$HOME/dev"
+clone_repo "$dev" c-course
+clone_repo "$dev" dsa
+clone_repo "$dev" english-test
+clone_repo "$dev" guessing-game.rs
+clone_repo "$dev" my-website
+clone_repo "$dev" student-grader
+clone_repo "$dev" video-jumper
+
+playground="$HOME/playground"
+clone_repo "$playground" tistory
+
+repo="$HOME/repo"
+clone_repo "$repo" stealth.nvim
+clone_repo "$repo" tmux-tokyo-night
+clone_repo "$repo" tokyonight.nvim
+
+zmk_dir="$HOME/zmk"
+clone_repo "$zmk_dir" charybdis-zmk
+clone_repo "$zmk_dir" corne-zmk
+clone_repo "$zmk_dir" tempest-zmk
+
+if [ ! -d "$HOME/qmk_firmware" ]; then
+    gh repo clone qmk_firmware "$HOME/qmk_firmware"
+fi
+
+
+# === Stow Dotfiles ===
+dot_dir="$HOME/.dotfiles"
+if [ ! -d "$dot_dir" ]; then
+    git clone https://github.com/unemotioned/dotfiles.git "$dot_dir"
+fi
+
+rm -rf ~/.config/hypr
+rm -rf ~/.config/kitty
+rm -rf ~/.local/share/applications
+
+mkdir -p ~/.local/share/applications
+mkdir -p ~/Pictures/Screenshots
+mkdir -p ~/.vim
+
+cd "$dot_dir"
+
+stow --restow bat
+stow --restow btop
+stow --restow fastfetch
+stow --restow foot
+stow --restow git
+stow --restow hypr
+stow --restow icons
+stow --restow kitty
+stow --restow lazygit
+stow --restow nvim
+stow --restow satty
+stow --restow sessionizer
+stow --restow tmux
+stow --restow wallpapers
+stow --restow waybar
+stow --restow wlogout
+stow --restow wofi
+stow --restow yazi
+stow --restow zsh
+
+stow --restow --adopt applications
+stow --restow --adopt vim
+
+cd "$script_dir"
+
+rm -rf ~/.cache/bat
+bat cache --build
+
+# === Network ===
+sudo systemctl enable --now iwd
+sudo systemctl enable --now systemd-networkd
+
+# Enable DHCP configuration for faster connection
+iwd_dir='/etc/iwd'
+sudo mkdir -p "$iwd_dir"
+sudo cp "$asset_dir/iwd/main.conf" "$iwd_dir"
+
+# Prioritize wired connection over Wi-Fi
+network_dir='/etc/systemd/network'
+sudo mkdir -p "$network_dir"
+sudo cp "$asset_dir/iwd/20-wired.network" "$network_dir"
+
+# ===============
+# === Cleanup ===
+# ===============
+
+rm -f ~/.bashrc ~/.bash_history ~/.bash_logout ~/.bash_profile ~/.profile
+
+if pacman -Qi brightnessctl &>/dev/null; then
+    sudo pacman -Rns --noconfirm brightnessctl
+fi
+
+if pacman -Qi dolphin &>/dev/null; then
+    sudo pacman -Rns dolphin
+
+    rm -rf \
+        ~/.local/share/dolphin \
+        ~/.local/state/dolphinstaterc
+fi
+
+if pacman -Qi network-manager-applet &>/dev/null; then
+    sudo pacman -Rns network-manager-applet
+fi
+
+if pacman -Qi NetworkManager &>/dev/null; then
+    sudo pacman -Rns networkmanager
+fi
+
+mapfile -t orphans < <(yay -Qdtq || true)
+if [[ ${#orphans[@]} -gt 0 ]]; then
+    yay -Rns --noconfirm "${orphans[@]}"
+fi
+yay -Scc --noconfirm
+
+# ==============
+# === Finish ===
+# ==============
+
+clear -x
+
+printf '===========\n'
+printf 'Limitations\n'
+printf '===========\n\n'
+
+printf 'TMUX plugins must be installed manually\n'
+printf 'Vim plugins must be installed manually\n'
+printf 'Fcitx5 must be configured manually\n\n'
+
+printf '=====\n'
+printf 'Notes\n'
+printf '=====\n\n'
+
+printf 'Oh My ZSH configuration will start on next bootup\n'
+printf 'Neovim will start installing plugins on next on first launch\n\n'
+
+printf '=========================================\n'
+printf 'Installation and configuration completed.\n'
+printf '=========================================\n\n'
+
+while true; do
+    read -rp 'Reboot now? [Y/n]: ' answer
+
+    case "${answer,,}" in
+    "" | y)
+        printf 'Rebooting now.\n'
+        systemctl reboot
+        break
+        ;;
+    n)
+        clear -x
+        chafa "${chafa_dir}"/not_hehe_kitty.png
+        printf 'Reboot canceled.\n'
+        break
+        ;;
+    *)
+        printf "Answer in YES or NO\n"
+    esac
+done
