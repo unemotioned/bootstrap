@@ -13,6 +13,7 @@ BASH scripts for setting up [Arch Linux](https://archlinux.org/) and
 
 - [Prerequisite](#prerequisite)
 - [Run](#run)
+  - [Faster](#faster)
 - [Limitations](#limitations)
 - [Packages](#packages)
   - [Core/Extra](#coreextra)
@@ -37,6 +38,14 @@ git clone https://github.com/unemotioned/bootstrap.git ~/dev/bootstrap
 cd ~/dev/bootstrap
 git checkout -b dev
 ./master
+```
+
+### Faster
+
+Maybe faster since everything is in single file :p
+
+```sh
+./faster
 ```
 
 ---
@@ -172,4 +181,5 @@ Packages that can only be installed from `AUR` repository.
 
 - brillo
 - tpm
+- vim-plug
 - yay

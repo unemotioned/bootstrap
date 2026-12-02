@@ -1,8 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# TODO: Document faster script in README.md
-
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # ===================
@@ -395,7 +393,6 @@ if [ ! -d "$HOME/qmk_firmware" ]; then
     gh repo clone qmk_firmware "$HOME/qmk_firmware"
 fi
 
-
 # === Stow Dotfiles ===
 dot_dir="$HOME/.dotfiles"
 if [ ! -d "$dot_dir" ]; then
@@ -528,5 +525,6 @@ while true; do
         ;;
     *)
         printf "Answer in YES or NO\n"
+        ;;
     esac
 done
