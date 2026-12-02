@@ -6,10 +6,6 @@ master_dir="$(cd "${script_dir}/.." && pwd)"
 
 chafa_dir="$master_dir/assets/chafa"
 
-if ! command -v chafa &>/dev/null; then
-    sudo pacman -S --noconfirm chafa
-fi
-
 printf '=========================================\n'
 printf 'Installation and configuration completed.\n'
 printf '=========================================\n\n'

@@ -14,6 +14,7 @@ install=(
     zoxide
     htop
     btop
+    chafa
     man-db
     man-pages
     tealdeer
