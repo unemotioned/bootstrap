@@ -15,8 +15,6 @@ install=(
 
 install_pkgs install
 
-# TODO: Check return value of $SHELL for ZSH
-
 # `$ which zsh` returns "/usr/sbin/zsh" which does not work with `chsh`
 zsh="/usr/bin/zsh"
 if [[ "$SHELL" != "$zsh" ]]; then
