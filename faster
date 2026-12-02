@@ -7,9 +7,11 @@ script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # === Preparation ===
 # ===================
 
-sudo pacman -S --noconfirm --needed power-profiles-daemon python-gobject
-sudo pacman -S --noconfirm --needed reflector
-sudo pacman -S --noconfirm --needed base-devel
+sudo pacman -S --noconfirm --needed \
+    power-profiles-daemon \
+    python-gobject \
+    reflector \
+    base-devel
 
 # === Power Profiles Daemon ===
 status="$(powerprofilesctl get)"
@@ -83,16 +85,120 @@ yay
 # ==========================
 # === Install Everything ===
 # ==========================
+
 install_pkgs() {
     local -n pkgs="$1"
 
     yay --noconfirm --needed "${pkgs[@]}"
 }
 
-# TODO: Install everything
-install=()
+install=(
+    7zip
+    base-devel
+    bat
+    bluetui
+    bluez
+    bolt
+    btop
+    dhcpcd
+    discord
+    eza
+    fastfetch
+    fcitx5-configtool
+    fcitx5-hangul
+    fcitx5-im
+    fd
+    ffmpeg
+    firefox
+    foot
+    fprintd
+    fzf
+    fzf
+    git-delta
+    github-cli
+    gnome-clocks
+    go
+    go-md2man
+    hypridle
+    hyprlock
+    hyprpaper
+    hyprpicker
+    hyprpolkitagent
+    hyprshot
+    hyprshutdown
+    imagemagick
+    impala
+    jdk25-openjdk
+    jq
+    keyd
+    lazygit
+    linux-headers
+    lsof
+    ly
+    man-db
+    man-pages
+    maven
+    mpv
+    nautilus
+    neovim
+    node
+    nodejs
+    noto-fonts-cjk
+    noto-fonts-emoji
+    noto-fonts-extra
+    npm
+    ntfs-3g
+    opencode
+    os-prober
+    pacman-contrib
+    pavucontrol
+    pipewire-audio
+    pnpm
+    poppler
+    power-profiles-daemon
+    python-gobject
+    reflector
+    resvg
+    ripgrep
+    rustup
+    satty
+    shellcheck
+    shfmt
+    sof-firmware
+    stow
+    tmux
+    ttf-iosevka-nerd
+    ttf-jetbrains-mono-nerd
+    unzip
+    vim
+    waybar
+    wl-clipboard
+    wofi
+    xdg-desktop-portal
+    xdg-desktop-portal-gtk
+    xdg-desktop-portal-hyprland
+    xdg-user-dirs
+    yarn
+    yazi
+    zoxide
+    zoxide
+    zsh
+    zsh-autosuggestions
+    zsh-history-substring-search
+)
 
 install_pkgs install
+
+# === TPM ===
+tpm_dir="$HOME/.tmux/plugins/tpm"
+if [[ ! -d "$tpm_dir" ]]; then
+    git clone https://github.com/tmux-plugins/tpm "$tpm_dir"
+fi
+
+# === Vim-plug ===
+curl \
+    -fLo ~/.vim/autoload/plug.vim \
+    --create-dirs https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
 
 # ==============
 # === Setups ===
@@ -192,13 +298,6 @@ fc-cache -fv
 # === Desktop Portal ===
 systemctl --user enable xdg-desktop-portal xdg-desktop-portal-gtk xdg-desktop-portal-hyprland
 xdg-user-dirs-update
-
-# === TMUX ===
-tpm_dir="$HOME/.tmux/plugins/tpm"
-
-if [[ ! -d "$tpm_dir" ]]; then
-    git clone https://github.com/tmux-plugins/tpm "$tpm_dir"
-fi
 
 # === ZSH ===
 zsh="/usr/bin/zsh"
@@ -519,7 +618,6 @@ while true; do
         ;;
     n)
         clear -x
-        chafa "${chafa_dir}"/not_hehe_kitty.png
         printf 'Reboot canceled.\n'
         break
         ;;
