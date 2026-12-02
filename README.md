@@ -71,12 +71,16 @@ Packages that can be installed with `pacman`.
 <details>
   <summary><b>Expand</b></summary>
 
+- 7zip
 - base-devel
 - bat
 - bluetui
 - bluez
+- bluez-utils
 - bolt
 - btop
+- cava
+- chafa
 - dhcpcd
 - discord
 - eza
@@ -84,6 +88,8 @@ Packages that can be installed with `pacman`.
 - fcitx5-configtool
 - fcitx5-hangul
 - fcitx5-im
+- fd
+- ffmpeg
 - firefox
 - foot
 - fprintd
@@ -93,6 +99,7 @@ Packages that can be installed with `pacman`.
 - gnome-clocks
 - go
 - go-md2man
+- htop
 - hypridle
 - hyprlock
 - hyprpaper
@@ -100,8 +107,11 @@ Packages that can be installed with `pacman`.
 - hyprpolkitagent
 - hyprshot
 - hyprshutdown
+- imagemagick
 - impala
+- iwd
 - jdk25-openjdk
+- jq
 - keyd
 - lazygit
 - linux-headers
@@ -110,10 +120,11 @@ Packages that can be installed with `pacman`.
 - man-db
 - man-pages
 - maven
+- mpc
+- mpd
 - mpv
 - nautilus
 - neovim
-- node
 - nodejs
 - noto-fonts-cjk
 - noto-fonts-emoji
@@ -124,23 +135,33 @@ Packages that can be installed with `pacman`.
 - os-prober
 - pacman-contrib
 - pavucontrol
+- pipewire
 - pipewire-audio
+- pipewire-pulse
 - pnpm
+- poppler
 - power-profiles-daemon
 - python-gobject
 - reflector
+- resvg
+- ripgrep
+- rmpc
 - rustup
 - satty
 - shellcheck
 - shfmt
 - sof-firmware
 - stow
+- tealdeer
 - tmux
+- tree-sitter-cli
 - ttf-iosevka-nerd
 - ttf-jetbrains-mono-nerd
 - unzip
 - vim
 - waybar
+- wikiman
+- wireplumber
 - wl-clipboard
 - wofi
 - xdg-desktop-portal
@@ -148,7 +169,7 @@ Packages that can be installed with `pacman`.
 - xdg-desktop-portal-hyprland
 - xdg-user-dirs
 - yarn
-- yazi(dependencies: ffmpeg 7zip jq poppler fd ripgrep fzf zoxide resvg imagemagick)
+- yazi
 - zoxide
 - zsh
 - zsh-autosuggestions
@@ -166,13 +187,20 @@ Packages that can only be installed from `AUR` repository.
 - adobe-source-han-serif-kr-fonts
 - bun
 - catppuccin-gtk-theme-mocha
+- elephant-bluetooth
+- elephant-calc
+- elephant-clipboard
+- elephant-symbols
+- elephant-websearch
 - fish
 - localsend-bin
 - oh-my-zsh-git
 - starship
+- toofan-bin
 - ttf-d2coding-nerd
 - ttf-google-sans-flex-variable
 - vscodium-bin
+- walker-bin
 - wlogout
 - zsh-fast-syntax-highlighting
 - zsh-theme-powerlevel10k

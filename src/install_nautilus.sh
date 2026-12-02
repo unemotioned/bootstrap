@@ -6,7 +6,7 @@ yay --noconfirm --needed \
     catppuccin-gtk-theme-mocha
 
 if pacman -Qi dolphin &>/dev/null; then
-    sudo pacman -Rns dolphin
+    sudo pacman --noconfirm -Rns dolphin
 
     rm -rf \
         ~/.local/share/dolphin \

@@ -9,22 +9,20 @@ yay="$repo/yay"
 
 sudo pacman -S --noconfirm --needed base-devel
 
-# Create repo directory if it doesn't exist
 mkdir -p "$repo"
 
-# Clone yay AUR helper source if not already present
+if [[ -d "$yay" ]] && ! command -v yay &>/dev/null; then
+    rm -rf "$yay"
+fi
+
 if [[ ! -d "$yay" ]]; then
     cd "$repo"
     git clone https://aur.archlinux.org/yay.git
-fi
 
-# Build and install yay if not already installed
-if ! pacman -Qi yay &>/dev/null; then
     cd "$yay"
     makepkg -si --noconfirm
+
+    cd "$master_dir"
 fi
 
-# sync with db
-yay
-
-cd "$master_dir"
+yay -Syu --noconfirm

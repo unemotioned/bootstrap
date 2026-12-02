@@ -14,14 +14,12 @@ sudo pacman -S --noconfirm --needed \
     base-devel
 
 # === Power Profiles Daemon ===
-status="$(powerprofilesctl get)"
 mode='performance' # power-saver | balanced | performance
 
-if ! systemctl is-enabled --quiet power-profiles-daemon; then
-    sudo systemctl enable --now power-profiles-daemon
-fi
+sudo systemctl enable --now power-profiles-daemon
+status="$(powerprofilesctl get)"
 
-if [[ ! "$status" = "$mode" ]]; then
+if [[ "$status" != "$mode" ]]; then
     powerprofilesctl set "$mode"
 fi
 
@@ -58,7 +56,7 @@ done
 # === Pacman ===
 file='/etc/pacman.conf'
 
-if grep -q '^#Color' "file"; then
+if ! grep -q '^Color' "$file"; then
     sudo sed -i 's/^#Color/Color/' "$file"
 fi
 
@@ -71,16 +69,22 @@ repo="$HOME/repo"
 yay="$repo/yay"
 
 mkdir -p "$repo"
+
+if [[ -d "$yay" ]] && ! command -v yay &>/dev/null; then
+    rm -rf "$yay"
+fi
+
 if [[ ! -d "$yay" ]]; then
     cd "$repo"
-
     git clone https://aur.archlinux.org/yay.git
+
+    cd "$yay"
     makepkg -si --noconfirm
 
     cd "$script_dir"
 fi
 
-yay
+yay -Syu --noconfirm
 
 # ==========================
 # === Install Everything ===
@@ -92,14 +96,37 @@ install_pkgs() {
     yay --noconfirm --needed "${pkgs[@]}"
 }
 
+# shellcheck disable=SC2034
 install=(
+    adobe-source-han-sans-kr-fonts
+    adobe-source-han-serif-kr-fonts
+    bun
+    catppuccin-gtk-theme-mocha
+    elephant-bluetooth
+    elephant-calc
+    elephant-clipboard
+    elephant-symbols
+    elephant-websearch
+    localsend-bin
+    oh-my-zsh-git
+    toofan-bin
+    ttf-d2coding-nerd
+    ttf-google-sans-flex-variable
+    vscodium-bin
+    walker-bin
+    wlogout
+    zsh-fast-syntax-highlighting
+    zsh-theme-powerlevel10k
     7zip
     base-devel
     bat
     bluetui
     bluez
+    bluez-utils
     bolt
     btop
+    cava
+    chafa
     dhcpcd
     discord
     eza
@@ -113,12 +140,12 @@ install=(
     foot
     fprintd
     fzf
-    fzf
     git-delta
     github-cli
     gnome-clocks
     go
     go-md2man
+    htop
     hypridle
     hyprlock
     hyprpaper
@@ -128,6 +155,7 @@ install=(
     hyprshutdown
     imagemagick
     impala
+    iwd
     jdk25-openjdk
     jq
     keyd
@@ -138,10 +166,11 @@ install=(
     man-db
     man-pages
     maven
+    mpc
+    mpd
     mpv
     nautilus
     neovim
-    node
     nodejs
     noto-fonts-cjk
     noto-fonts-emoji
@@ -152,7 +181,9 @@ install=(
     os-prober
     pacman-contrib
     pavucontrol
+    pipewire
     pipewire-audio
+    pipewire-pulse
     pnpm
     poppler
     power-profiles-daemon
@@ -160,18 +191,23 @@ install=(
     reflector
     resvg
     ripgrep
+    rmpc
     rustup
     satty
     shellcheck
     shfmt
     sof-firmware
     stow
+    tealdeer
     tmux
+    tree-sitter-cli
     ttf-iosevka-nerd
     ttf-jetbrains-mono-nerd
     unzip
     vim
     waybar
+    wikiman
+    wireplumber
     wl-clipboard
     wofi
     xdg-desktop-portal
@@ -181,13 +217,15 @@ install=(
     yarn
     yazi
     zoxide
-    zoxide
     zsh
     zsh-autosuggestions
     zsh-history-substring-search
 )
 
 install_pkgs install
+
+# === Bluetooth ===
+sudo systemctl enable --now bluetooth.service
 
 # === TPM ===
 tpm_dir="$HOME/.tmux/plugins/tpm"
@@ -219,8 +257,6 @@ declare -A options=(
     [GRUB_DISABLE_OS_PROBER]=false
 )
 
-sudo cp -a -- "$grub" "$grub.bak"
-
 for key in "${!options[@]}"; do
     value="${options[$key]}"
     pattern="^[[:blank:]]*#?[[:blank:]]*${key}[[:blank:]]*="
@@ -239,7 +275,7 @@ fi
 sudo grub-mkconfig -o /boot/grub/grub.cfg
 
 # === Paccache ===
-sudo systemctl enable paccache.timer
+sudo systemctl enable --now paccache.timer
 
 # === LY ===
 ly=/etc/ly/config.ini
@@ -262,7 +298,7 @@ if [[ ! -d "$brillo" ]]; then
     git clone https://gitlab.com/cameronnemo/brillo.git "$brillo"
 fi
 
-if pacman -Qi brillo &>/dev/null; then
+if ! pacman -Qi brillo &>/dev/null; then
     cd "$brillo"
     sudo make install.setgid
     cd "$script_dir"
@@ -290,9 +326,7 @@ if [[ ! -f "$kb" ]]; then
     sudo cp "$asset_dir/keyd/kb.conf" "$keyd_dir"
 fi
 
-if ! systemctl is-active --quiet keyd; then
-    sudo systemctl enable keyd
-fi
+sudo systemctl enable --now keyd
 
 # === Hyprpolkit ===
 systemctl --user enable --now hyprpolkitagent.service
@@ -345,6 +379,15 @@ for dir in "${dirs[@]}"; do
         printf '%s\n' "'$path' does not exists."
     fi
 done
+
+# === MPD ===
+mpd_dir="$HOME"/.config/mpd
+
+mkdir -p "$mpd_dir" "$HOME"/Music/Playlists "$HOME"/.local/share/mpd/database
+
+cp "$script_dir"/assets/mpd/mpd.conf "$mpd_dir"
+
+systemctl --user enable mpd.socket
 
 # ==========================
 # === Interaction Needed ===
@@ -454,7 +497,7 @@ clone_repo() {
     mkdir -p "$dest"
 
     if [[ ! -d "$target/.git" ]]; then
-        gh repo clone "$NAME/$repo" "$target"
+        gh repo clone "$repo" "$target"
     fi
 
     if ! git -C "$target" show-ref --verify --quiet refs/heads/dev; then
@@ -499,9 +542,6 @@ fi
 
 # === Stow Dotfiles ===
 dot_dir="$HOME/.dotfiles"
-if [ ! -d "$dot_dir" ]; then
-    git clone https://github.com/unemotioned/dotfiles.git "$dot_dir"
-fi
 
 rm -rf ~/.config/hypr
 rm -rf ~/.config/kitty
@@ -544,6 +584,14 @@ bat cache --build
 # === Network ===
 sudo systemctl enable --now iwd
 sudo systemctl enable --now systemd-networkd
+sudo systemctl enable --now systemd-resolved
+
+# Point resolv.conf at systemd-resolved's stub so DNS keeps working with iwd
+resolv_conf='/etc/resolv.conf'
+stub_resolv='/run/systemd/resolve/stub-resolv.conf'
+if [[ ! -L "$resolv_conf" ]] || [[ "$(readlink "$resolv_conf")" != "$stub_resolv" ]]; then
+    sudo ln -sf "$stub_resolv" "$resolv_conf"
+fi
 
 # Enable DHCP configuration for faster connection
 iwd_dir='/etc/iwd'
@@ -566,7 +614,7 @@ if pacman -Qi brightnessctl &>/dev/null; then
 fi
 
 if pacman -Qi dolphin &>/dev/null; then
-    sudo pacman -Rns dolphin
+    sudo pacman -Rns --noconfirm dolphin
 
     rm -rf \
         ~/.local/share/dolphin \
@@ -574,11 +622,11 @@ if pacman -Qi dolphin &>/dev/null; then
 fi
 
 if pacman -Qi network-manager-applet &>/dev/null; then
-    sudo pacman -Rns network-manager-applet
+    sudo pacman -Rns --noconfirm network-manager-applet
 fi
 
-if pacman -Qi NetworkManager &>/dev/null; then
-    sudo pacman -Rns networkmanager
+if pacman -Qi networkmanager &>/dev/null; then
+    sudo pacman -Rns --noconfirm networkmanager
 fi
 
 mapfile -t orphans < <(yay -Qdtq || true)

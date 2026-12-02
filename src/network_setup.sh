@@ -6,17 +6,25 @@ master_dir="$(cd "${script_dir}/.." && pwd)"
 asset_dir="$master_dir/assets"
 
 if pacman -Qi network-manager-applet &>/dev/null; then
-    sudo pacman -Rns network-manager-applet
+    sudo pacman -Rns --noconfirm network-manager-applet
 fi
 
-if pacman -Qi NetworkManager &>/dev/null; then
-    sudo pacman -Rns networkmanager
+if pacman -Qi networkmanager &>/dev/null; then
+    sudo pacman -Rns --noconfirm networkmanager
 fi
 
 sudo pacman -S --noconfirm --needed dhcpcd iwd impala
 
 sudo systemctl enable --now iwd
 sudo systemctl enable --now systemd-networkd
+sudo systemctl enable --now systemd-resolved
+
+# Point resolv.conf at systemd-resolved's stub so DNS keeps working with iwd
+resolv_conf='/etc/resolv.conf'
+stub_resolv='/run/systemd/resolve/stub-resolv.conf'
+if [[ ! -L "$resolv_conf" ]] || [[ "$(readlink "$resolv_conf")" != "$stub_resolv" ]]; then
+    sudo ln -sf "$stub_resolv" "$resolv_conf"
+fi
 
 # Enable DHCP configuration for faster connection
 iwd_dir='/etc/iwd'

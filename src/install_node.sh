@@ -1,4 +1,4 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-sudo pacman -S nodejs npm pnpm yarn
+sudo pacman -S --noconfirm --needed nodejs npm pnpm yarn

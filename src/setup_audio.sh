@@ -11,6 +11,7 @@ install=(
     pipewire-audio
     pipewire-pulse
     sof-firmware
+    wireplumber
 )
 
 install_pkgs install

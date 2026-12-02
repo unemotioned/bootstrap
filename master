@@ -28,6 +28,7 @@ NAME='unemotioned'
 . ./src/install_firefox.sh
 . ./src/install_discord.sh
 . ./src/install_mpv.sh
+. ./src/install_mpd.sh
 . ./src/install_extra.sh
 
 # Terminal

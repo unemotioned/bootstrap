@@ -27,5 +27,5 @@ if [[ ! -f "$kb" ]]; then
 fi
 
 if ! systemctl is-active --quiet keyd; then
-    sudo systemctl enable keyd
+    sudo systemctl enable --now keyd
 fi
