@@ -3,6 +3,9 @@ set -euo pipefail
 
 sudo pacman -S --noconfirm --needed fish
 
-if [[ "$SHELL" != "/usr/bin/fish" ]]; then
-    chsh -s "$(which fish)"
+# TODO: check return value of $SHELL for FISH
+
+fish="/usr/bin/fish"
+if [[ "$SHELL" != "$fish" ]]; then
+    chsh -s "$fish"
 fi
