@@ -89,12 +89,9 @@ fi
 # ==========================
 
 function install_pkgs() {
-    local -n pkgs="$1"
-
-    yay --noconfirm --needed "${pkgs[@]}"
+    yay --noconfirm --needed "$@"
 }
 
-# shellcheck disable=SC2034
 packages=(
     7zip
     adobe-source-han-sans-kr-fonts
@@ -219,7 +216,7 @@ packages=(
     zsh-theme-powerlevel10k
 )
 
-install_pkgs packages
+install_pkgs "${packages[@]}"
 
 # === Bluetooth ===
 sudo systemctl enable --now bluetooth.service
