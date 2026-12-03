@@ -1,4 +1,4 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-yay --noconfirm --needed starship
+yay -S --noconfirm --needed starship

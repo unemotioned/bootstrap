@@ -84,12 +84,14 @@ if [[ ! -d "$yay" ]]; then
     cd "$script_dir"
 fi
 
+yay --noconfirm
+
 # ==========================
 # === Install Everything ===
 # ==========================
 
 function install_pkgs() {
-    yay --noconfirm --needed "$@"
+    yay -S --noconfirm --needed "$@"
 }
 
 packages=(

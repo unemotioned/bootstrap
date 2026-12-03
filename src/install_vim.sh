@@ -8,4 +8,4 @@ sudo pacman -S --noconfirm --needed vim
 curl -fLo ~/.vim/autoload/plug.vim --create-dirs https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
 
 # coc-sh dependencies
-yay --noconfirm --needed shellcheck shfmt
+yay -S --noconfirm --needed shellcheck shfmt

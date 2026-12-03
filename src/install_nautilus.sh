@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-yay --noconfirm --needed \
+yay -S --noconfirm --needed \
     nautilus \
     catppuccin-gtk-theme-mocha
 
