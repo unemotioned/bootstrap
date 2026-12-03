@@ -322,20 +322,20 @@ fc-cache -fv
 rustup default stable
 
 # === Paccache ===
-sudo systemctl enable --now paccache.timer
+sudo systemctl enable paccache.timer
 
 # === Bluetooth ===
 sudo systemctl enable --now bluetooth.service
 
 # === Hyprpolkit ===
-sudo systemctl --user enable --now hyprpolkitagent.service
+systemctl --user enable --now hyprpolkitagent.service
 
 # === Desktop Portal ===
-sudo systemctl --user enable xdg-desktop-portal xdg-desktop-portal-gtk xdg-desktop-portal-hyprland
+systemctl --user enable xdg-desktop-portal xdg-desktop-portal-gtk xdg-desktop-portal-hyprland
 xdg-user-dirs-update
 
 # === Pipewire ===
-sudo systemctl --user enable pipewire pipewire-pulse wireplumber
+systemctl --user enable pipewire pipewire-pulse wireplumber
 
 # === MPD ===
 mpd_dir="$HOME"/.config/mpd
@@ -344,7 +344,7 @@ mkdir -p "$mpd_dir" "$HOME"/Music/Playlists "$HOME"/.local/share/mpd/database
 
 cp "$script_dir"/assets/mpd/mpd.conf "$mpd_dir"
 
-sudo systemctl --user enable mpd.socket
+systemctl --user enable mpd.socket
 
 # === Clone Repos ===
 function clone_repo() {
