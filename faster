@@ -50,20 +50,24 @@ while true; do
     esac
 done
 
-# === Pacman ===
-file='/etc/pacman.conf'
 
-if ! grep -q '^Color' "$file"; then
-    sudo sed -i 's/^#Color/Color/' "$file"
-fi
+# === Power Profiles Daemon ===
+mode='performance' # power-saver | balanced | performance
 
-if ! grep -q '^ILoveCandy' "$file"; then
-    sudo sed -i '/^Color/a ILoveCandy' "$file"
+sudo pacman -S --noconfirm --needed power-profiles-daemon python-gobject
+
+sudo systemctl enable --now power-profiles-daemon
+status="$(powerprofilesctl get)"
+
+if [[ "$status" != "$mode" ]]; then
+    powerprofilesctl set "$mode"
 fi
 
 # === Yay ===
 repo="$HOME/repo"
 yay="$repo/yay"
+
+sudo pacman -S --noconfirm --needed base-devel
 
 mkdir -p "$repo"
 
@@ -85,128 +89,137 @@ fi
 # === Install Everything ===
 # ==========================
 
-yay -Syu --noconfirm --needed \
-    7zip \
-    adobe-source-han-sans-kr-fonts \
-    adobe-source-han-serif-kr-fonts \
-    base-devel \
-    bat \
-    bluetui \
-    bluez \
-    bluez-utils \
-    bolt \
-    btop \
-    bun \
-    catppuccin-gtk-theme-mocha \
-    cava \
-    chafa \
-    dhcpcd \
-    discord \
-    elephant-bluetooth \
-    elephant-calc \
-    elephant-clipboard \
-    elephant-symbols \
-    elephant-websearch \
-    eza \
-    fastfetch \
-    fcitx5-configtool \
-    fcitx5-hangul \
-    fcitx5-im \
-    fd \
-    ffmpeg \
-    firefox \
-    foot \
-    fprintd \
-    fzf \
-    git-delta \
-    github-cli \
-    gnome-clocks \
-    go \
-    go-md2man \
-    htop \
-    hypridle \
-    hyprlock \
-    hyprpaper \
-    hyprpicker \
-    hyprpolkitagent \
-    hyprshot \
-    hyprshutdown \
-    imagemagick \
-    impala \
-    iwd \
-    jdk25-openjdk \
-    jq \
-    keyd \
-    lazygit \
-    linux-headers \
-    localsend-bin \
-    lsof \
-    ly \
-    man-db \
-    man-pages \
-    maven \
-    mpc \
-    mpd \
-    mpv \
-    nautilus \
-    neovim \
-    nodejs \
-    noto-fonts-cjk \
-    noto-fonts-emoji \
-    noto-fonts-extra \
-    npm \
-    ntfs-3g \
-    oh-my-zsh-git \
-    opencode \
-    os-prober \
-    pacman-contrib \
-    pavucontrol \
-    pipewire \
-    pipewire-audio \
-    pipewire-pulse \
-    pnpm \
-    poppler \
-    power-profiles-daemon \
-    python-gobject \
-    reflector \
-    resvg \
-    ripgrep \
-    rmpc \
-    rustup \
-    satty \
-    shellcheck \
-    shfmt \
-    sof-firmware \
-    stow \
-    tealdeer \
-    tmux \
-    toofan-bin \
-    tree-sitter-cli \
-    ttf-d2coding-nerd \
-    ttf-google-sans-flex-variable \
-    ttf-iosevka-nerd \
-    ttf-jetbrains-mono-nerd \
-    unzip \
-    vim \
-    vscodium-bin \
-    walker-bin \
-    waybar \
-    wikiman \
-    wireplumber \
-    wl-clipboard \
-    wlogout \
-    wofi \
-    xdg-desktop-portal \
-    xdg-desktop-portal-gtk \
-    xdg-desktop-portal-hyprland \
-    xdg-user-dirs \
-    yarn \
-    yazi \
-    zoxide \
-    zsh \
-    zsh-autosuggestions \
-    zsh-fast-syntax-highlighting \
+function install_pkgs() {
+    local -n pkgs="$1"
+
+    yay --noconfirm --needed "${pkgs[@]}"
+}
+
+packages=(
+    7zip
+    adobe-source-han-sans-kr-fonts
+    adobe-source-han-serif-kr-fonts
+    base-devel
+    bat
+    bluetui
+    bluez
+    bluez-utils
+    bolt
+    btop
+    bun
+    catppuccin-gtk-theme-mocha
+    cava
+    chafa
+    dhcpcd
+    discord
+    elephant-bluetooth
+    elephant-calc
+    elephant-clipboard
+    elephant-symbols
+    elephant-websearch
+    eza
+    fastfetch
+    fcitx5-configtool
+    fcitx5-hangul
+    fcitx5-im
+    fd
+    ffmpeg
+    firefox
+    foot
+    fprintd
+    fzf
+    git-delta
+    github-cli
+    gnome-clocks
+    go
+    go-md2man
+    htop
+    hypridle
+    hyprlock
+    hyprpaper
+    hyprpicker
+    hyprpolkitagent
+    hyprshot
+    hyprshutdown
+    imagemagick
+    impala
+    iwd
+    jdk25-openjdk
+    jq
+    keyd
+    lazygit
+    linux-headers
+    localsend-bin
+    lsof
+    ly
+    man-db
+    man-pages
+    maven
+    mpc
+    mpd
+    mpv
+    nautilus
+    neovim
+    nodejs
+    noto-fonts-cjk
+    noto-fonts-emoji
+    noto-fonts-extra
+    npm
+    ntfs-3g
+    oh-my-zsh-git
+    opencode
+    os-prober
+    pacman-contrib
+    pavucontrol
+    pipewire
+    pipewire-audio
+    pipewire-pulse
+    pnpm
+    poppler
+    power-profiles-daemon
+    python-gobject
+    reflector
+    resvg
+    ripgrep
+    rmpc
+    rustup
+    satty
+    shellcheck
+    shfmt
+    sof-firmware
+    stow
+    tealdeer
+    tmux
+    toofan-bin
+    tree-sitter-cli
+    ttf-d2coding-nerd
+    ttf-google-sans-flex-variable
+    ttf-iosevka-nerd
+    ttf-jetbrains-mono-nerd
+    unzip
+    vim
+    vscodium-bin
+    walker-bin
+    waybar
+    wikiman
+    wireplumber
+    wl-clipboard
+    wlogout
+    wofi
+    xdg-desktop-portal
+    xdg-desktop-portal-gtk
+    xdg-desktop-portal-hyprland
+    xdg-user-dirs
+    yarn
+    yazi
+    zoxide
+    zsh
+    zsh-autosuggestions
+    zsh-fast-syntax-highlighting
     zsh-theme-powerlevel10k
+)
+
+install_pkgs packages
 
 # === Bluetooth ===
 sudo systemctl enable --now bluetooth.service
@@ -477,7 +490,7 @@ while true; do
 done
 
 # === Clone Repos ===
-clone_repo() {
+function clone_repo() {
     local dest="$1"
     local repo="$2"
     local target="$dest/$repo"

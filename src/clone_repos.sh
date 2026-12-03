@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-clone_repo() {
+function clone_repo() {
     local dest="$1"
     local repo="$2"
     local target="$dest/$repo"
