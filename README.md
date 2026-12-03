@@ -18,7 +18,7 @@ BASH scripts for setting up [Arch Linux](https://archlinux.org/) and
 - [Packages](#packages)
   - [Core/Extra](#coreextra)
   - [AUR](#aur)
-  - [Manual](#manual)
+  - [Build from source](#build-from-source)
 
 ---
 
@@ -204,7 +204,7 @@ Packages that can only be installed from `AUR` repository.
 - zsh-fast-syntax-highlighting
 - zsh-theme-powerlevel10k
 
-### Manual
+### Build from source
 
 - brillo
 - tpm
