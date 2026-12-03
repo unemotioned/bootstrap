@@ -50,7 +50,6 @@ while true; do
     esac
 done
 
-
 # === Power Profiles Daemon ===
 mode='performance' # power-saver | balanced | performance
 
@@ -95,6 +94,7 @@ function install_pkgs() {
     yay --noconfirm --needed "${pkgs[@]}"
 }
 
+# shellcheck disable=SC2034
 packages=(
     7zip
     adobe-source-han-sans-kr-fonts
