@@ -7,24 +7,21 @@ script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # === Preparation ===
 # ===================
 
-sudo pacman -S --noconfirm --needed \
-    base-devel \
-    power-profiles-daemon \
-    python-gobject \
-    reflector
+# === Pacman ===
+file='/etc/pacman.conf'
 
-# === Power Profiles Daemon ===
-mode='performance' # power-saver | balanced | performance
+if ! grep -q '^Color' "$file"; then
+    sudo sed -i 's/^#Color/Color/' "$file"
+fi
 
-sudo systemctl enable --now power-profiles-daemon
-status="$(powerprofilesctl get)"
-
-if [[ "$status" != "$mode" ]]; then
-    powerprofilesctl set "$mode"
+if ! grep -q '^ILoveCandy' "$file"; then
+    sudo sed -i '/^Color/a ILoveCandy' "$file"
 fi
 
 # === Sort Mirrors ===
 mirror='/etc/pacman.d/mirrorlist'
+
+sudo pacman -S --noconfirm --needed reflector
 
 clear -x
 while true; do

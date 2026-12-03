@@ -4,11 +4,11 @@ set -euo pipefail
 NAME='unemotioned'
 
 # Linux
-. ./src/powerprofile.sh
 . ./src/pacman_config.sh
 . ./src/sort_mirrors.sh
-. ./src/paccache.sh
+. ./src/powerprofile.sh
 . ./src/yay_install.sh
+. ./src/paccache.sh
 . ./src/grub_config.sh
 . ./src/install_ly.sh
 . ./src/install_linux_headers.sh
