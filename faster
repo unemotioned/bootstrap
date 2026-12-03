@@ -220,9 +220,6 @@ packages=(
 
 install_pkgs "${packages[@]}"
 
-# === Bluetooth ===
-sudo systemctl enable --now bluetooth.service
-
 # === TPM ===
 tpm_dir="$HOME/.tmux/plugins/tpm"
 if [[ ! -d "$tpm_dir" ]]; then
@@ -270,9 +267,6 @@ fi
 
 sudo grub-mkconfig -o /boot/grub/grub.cfg
 
-# === Paccache ===
-sudo systemctl enable --now paccache.timer
-
 # === LY ===
 ly=/etc/ly/config.ini
 if grep -q '^clear_password = false' "$ly"; then
@@ -281,9 +275,6 @@ fi
 
 sudo systemctl enable ly@tty2.service
 sudo systemctl disable getty@tty2.service
-
-# === Pipewire ===
-systemctl --user enable pipewire pipewire-pulse wireplumber
 
 # === Brillo ===
 repo="$HOME/repo"
@@ -324,22 +315,129 @@ fi
 
 sudo systemctl enable --now keyd
 
-# === Hyprpolkit ===
-systemctl --user enable --now hyprpolkitagent.service
-
 # === Font Cache ===
 fc-cache -fv
 
+# === Rustup ===
+rustup default stable
+
+# === Paccache ===
+sudo systemctl enable --now paccache.timer
+
+# === Bluetooth ===
+sudo systemctl enable --now bluetooth.service
+
+# === Hyprpolkit ===
+sudo systemctl --user enable --now hyprpolkitagent.service
+
 # === Desktop Portal ===
-systemctl --user enable xdg-desktop-portal xdg-desktop-portal-gtk xdg-desktop-portal-hyprland
+sudo systemctl --user enable xdg-desktop-portal xdg-desktop-portal-gtk xdg-desktop-portal-hyprland
 xdg-user-dirs-update
 
-# === ZSH ===
-zsh="/usr/bin/zsh"
-if [[ "$SHELL" != "$zsh" ]]; then
-    clear -x
-    chsh -s "$zsh"
+# === Pipewire ===
+sudo systemctl --user enable pipewire pipewire-pulse wireplumber
+
+# === MPD ===
+mpd_dir="$HOME"/.config/mpd
+
+mkdir -p "$mpd_dir" "$HOME"/Music/Playlists "$HOME"/.local/share/mpd/database
+
+cp "$script_dir"/assets/mpd/mpd.conf "$mpd_dir"
+
+sudo systemctl --user enable mpd.socket
+
+# === Clone Repos ===
+function clone_repo() {
+    local dest="$1"
+    local repo="$2"
+    local target="$dest/$repo"
+
+    mkdir -p "$dest"
+
+    if [[ ! -d "$target/.git" ]]; then
+        gh repo clone "$repo" "$target"
+    fi
+
+    if ! git -C "$target" show-ref --verify --quiet refs/heads/dev; then
+        git -C "$target" checkout -b dev
+    fi
+}
+
+dot_dir="$HOME/.dotfiles"
+if [[ ! -d "$dot_dir/.git" ]]; then
+    gh repo clone dotfiles "$dot_dir"
 fi
+
+if ! git -C "$dot_dir" show-ref --verify --quiet refs/heads/dev; then
+    git -C "$dot_dir" checkout -b dev
+fi
+
+dev="$HOME/dev"
+clone_repo "$dev" c-course
+clone_repo "$dev" dsa
+clone_repo "$dev" english-test
+clone_repo "$dev" guessing-game.rs
+clone_repo "$dev" my-website
+clone_repo "$dev" student-grader
+clone_repo "$dev" video-jumper
+
+playground="$HOME/playground"
+clone_repo "$playground" tistory
+
+repo="$HOME/repo"
+clone_repo "$repo" stealth.nvim
+clone_repo "$repo" tmux-tokyo-night
+clone_repo "$repo" tokyonight.nvim
+
+zmk_dir="$HOME/zmk"
+clone_repo "$zmk_dir" charybdis-zmk
+clone_repo "$zmk_dir" corne-zmk
+clone_repo "$zmk_dir" tempest-zmk
+
+if [ ! -d "$HOME/qmk_firmware" ]; then
+    gh repo clone qmk_firmware "$HOME/qmk_firmware"
+fi
+
+# === Stow Dotfiles ===
+dot_dir="$HOME/.dotfiles"
+
+rm -rf ~/.config/hypr
+rm -rf ~/.config/kitty
+rm -rf ~/.local/share/applications
+
+mkdir -p ~/.local/share/applications
+mkdir -p ~/Pictures/Screenshots
+mkdir -p ~/.vim
+
+cd "$dot_dir"
+
+stow --restow bat
+stow --restow btop
+stow --restow fastfetch
+stow --restow foot
+stow --restow git
+stow --restow hypr
+stow --restow icons
+stow --restow kitty
+stow --restow lazygit
+stow --restow nvim
+stow --restow satty
+stow --restow sessionizer
+stow --restow tmux
+stow --restow wallpapers
+stow --restow waybar
+stow --restow wlogout
+stow --restow wofi
+stow --restow yazi
+stow --restow zsh
+
+stow --restow --adopt applications
+stow --restow --adopt vim
+
+cd "$script_dir"
+
+rm -rf ~/.cache/bat
+bat cache --build
 
 # === Zoxide ===
 dirs=(
@@ -377,21 +475,16 @@ for dir in "${dirs[@]}"; do
     fi
 done
 
-# === MPD ===
-mpd_dir="$HOME"/.config/mpd
-
-mkdir -p "$mpd_dir" "$HOME"/Music/Playlists "$HOME"/.local/share/mpd/database
-
-cp "$script_dir"/assets/mpd/mpd.conf "$mpd_dir"
-
-systemctl --user enable mpd.socket
-
-# === Rustup ===
-rustup default stable
-
 # ==========================
 # === Interaction Needed ===
 # ==========================
+
+# === ZSH ===
+zsh="/usr/bin/zsh"
+if [[ "$SHELL" != "$zsh" ]]; then
+    clear -x
+    chsh -s "$zsh"
+fi
 
 # === Fprint ===
 function register_this {
@@ -487,99 +580,6 @@ while true; do
         printf 'Answer in YES or NO\n'
     fi
 done
-
-# === Clone Repos ===
-function clone_repo() {
-    local dest="$1"
-    local repo="$2"
-    local target="$dest/$repo"
-
-    mkdir -p "$dest"
-
-    if [[ ! -d "$target/.git" ]]; then
-        gh repo clone "$repo" "$target"
-    fi
-
-    if ! git -C "$target" show-ref --verify --quiet refs/heads/dev; then
-        git -C "$target" checkout -b dev
-    fi
-}
-
-dot_dir="$HOME/.dotfiles"
-if [[ ! -d "$dot_dir/.git" ]]; then
-    gh repo clone dotfiles "$dot_dir"
-fi
-
-if ! git -C "$dot_dir" show-ref --verify --quiet refs/heads/dev; then
-    git -C "$dot_dir" checkout -b dev
-fi
-
-dev="$HOME/dev"
-clone_repo "$dev" c-course
-clone_repo "$dev" dsa
-clone_repo "$dev" english-test
-clone_repo "$dev" guessing-game.rs
-clone_repo "$dev" my-website
-clone_repo "$dev" student-grader
-clone_repo "$dev" video-jumper
-
-playground="$HOME/playground"
-clone_repo "$playground" tistory
-
-repo="$HOME/repo"
-clone_repo "$repo" stealth.nvim
-clone_repo "$repo" tmux-tokyo-night
-clone_repo "$repo" tokyonight.nvim
-
-zmk_dir="$HOME/zmk"
-clone_repo "$zmk_dir" charybdis-zmk
-clone_repo "$zmk_dir" corne-zmk
-clone_repo "$zmk_dir" tempest-zmk
-
-if [ ! -d "$HOME/qmk_firmware" ]; then
-    gh repo clone qmk_firmware "$HOME/qmk_firmware"
-fi
-
-# === Stow Dotfiles ===
-dot_dir="$HOME/.dotfiles"
-
-rm -rf ~/.config/hypr
-rm -rf ~/.config/kitty
-rm -rf ~/.local/share/applications
-
-mkdir -p ~/.local/share/applications
-mkdir -p ~/Pictures/Screenshots
-mkdir -p ~/.vim
-
-cd "$dot_dir"
-
-stow --restow bat
-stow --restow btop
-stow --restow fastfetch
-stow --restow foot
-stow --restow git
-stow --restow hypr
-stow --restow icons
-stow --restow kitty
-stow --restow lazygit
-stow --restow nvim
-stow --restow satty
-stow --restow sessionizer
-stow --restow tmux
-stow --restow wallpapers
-stow --restow waybar
-stow --restow wlogout
-stow --restow wofi
-stow --restow yazi
-stow --restow zsh
-
-stow --restow --adopt applications
-stow --restow --adopt vim
-
-cd "$script_dir"
-
-rm -rf ~/.cache/bat
-bat cache --build
 
 # === Network ===
 sudo systemctl enable --now iwd
