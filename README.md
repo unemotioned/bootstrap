@@ -173,7 +173,6 @@ Packages that can be installed with `pacman`.
 - zoxide
 - zsh
 - zsh-autosuggestions
-- zsh-history-substring-search
 
 [Back to Core/Extra Header](#coreextra)
 

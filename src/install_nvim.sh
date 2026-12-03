@@ -7,10 +7,9 @@ source "$script_dir/utils/utils.sh"
 # shellcheck disable=SC2034
 install=(
     neovim
-    base-devel
-    lsof            # opencode
-    tree-sitter-cli # treesitter
-    unzip           # mason
+    lsof            # opencode.nvim
+    tree-sitter-cli # nvim-treesitter
+    unzip           # mason.nvim
 )
 
 install_pkgs install

@@ -8,10 +8,10 @@ script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # ===================
 
 sudo pacman -S --noconfirm --needed \
+    base-devel \
     power-profiles-daemon \
     python-gobject \
-    reflector \
-    base-devel
+    reflector
 
 # === Power Profiles Daemon ===
 mode='performance' # power-saver | balanced | performance
@@ -89,26 +89,9 @@ fi
 # ==========================
 
 yay -Syu --noconfirm --needed \
+    7zip \
     adobe-source-han-sans-kr-fonts \
     adobe-source-han-serif-kr-fonts \
-    bun \
-    catppuccin-gtk-theme-mocha \
-    elephant-bluetooth \
-    elephant-calc \
-    elephant-clipboard \
-    elephant-symbols \
-    elephant-websearch \
-    localsend-bin \
-    oh-my-zsh-git \
-    toofan-bin \
-    ttf-d2coding-nerd \
-    ttf-google-sans-flex-variable \
-    vscodium-bin \
-    walker-bin \
-    wlogout \
-    zsh-fast-syntax-highlighting \
-    zsh-theme-powerlevel10k \
-    7zip \
     base-devel \
     bat \
     bluetui \
@@ -116,10 +99,17 @@ yay -Syu --noconfirm --needed \
     bluez-utils \
     bolt \
     btop \
+    bun \
+    catppuccin-gtk-theme-mocha \
     cava \
     chafa \
     dhcpcd \
     discord \
+    elephant-bluetooth \
+    elephant-calc \
+    elephant-clipboard \
+    elephant-symbols \
+    elephant-websearch \
     eza \
     fastfetch \
     fcitx5-configtool \
@@ -152,6 +142,7 @@ yay -Syu --noconfirm --needed \
     keyd \
     lazygit \
     linux-headers \
+    localsend-bin \
     lsof \
     ly \
     man-db \
@@ -168,6 +159,7 @@ yay -Syu --noconfirm --needed \
     noto-fonts-extra \
     npm \
     ntfs-3g \
+    oh-my-zsh-git \
     opencode \
     os-prober \
     pacman-contrib \
@@ -191,15 +183,21 @@ yay -Syu --noconfirm --needed \
     stow \
     tealdeer \
     tmux \
+    toofan-bin \
     tree-sitter-cli \
+    ttf-d2coding-nerd \
+    ttf-google-sans-flex-variable \
     ttf-iosevka-nerd \
     ttf-jetbrains-mono-nerd \
     unzip \
     vim \
+    vscodium-bin \
+    walker-bin \
     waybar \
     wikiman \
     wireplumber \
     wl-clipboard \
+    wlogout \
     wofi \
     xdg-desktop-portal \
     xdg-desktop-portal-gtk \
@@ -210,7 +208,8 @@ yay -Syu --noconfirm --needed \
     zoxide \
     zsh \
     zsh-autosuggestions \
-    zsh-history-substring-search
+    zsh-fast-syntax-highlighting \
+    zsh-theme-powerlevel10k
 
 # === Bluetooth ===
 sudo systemctl enable --now bluetooth.service
