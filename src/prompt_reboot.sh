@@ -6,9 +6,10 @@ master_dir="$(cd "${script_dir}/.." && pwd)"
 
 chafa_dir="$master_dir/assets/chafa"
 
-printf '=========================================\n'
-printf 'Installation and configuration completed.\n'
-printf '=========================================\n\n'
+clear -x
+printf '=======================================\n'
+printf 'Installation and configuration complete\n'
+printf '=======================================\n\n'
 
 chafa "${chafa_dir}"/hehe_kitty.png
 
@@ -22,10 +23,13 @@ while true; do
         systemctl reboot
         ;;
     n)
-        clear -x
+        printf '\n'
         chafa "${chafa_dir}"/not_hehe_kitty.png
-        printf 'Reboot canceled.\n'
+        printf '\nReboot canceled.\n'
         break
+        ;;
+    *)
+        printf 'Answer in YES or NO\n'
         ;;
     esac
 done

@@ -657,21 +657,21 @@ printf 'Installation and configuration completed.\n'
 printf '=========================================\n\n'
 
 while true; do
+
     read -rp 'Reboot now? [Y/n]: ' answer
 
     case "${answer,,}" in
     "" | y)
         printf 'Rebooting now.\n'
         systemctl reboot
-        break
         ;;
     n)
-        clear -x
-        printf 'Reboot canceled.\n'
+        printf '\n'
+        printf '\nReboot canceled.\n'
         break
         ;;
     *)
-        printf "Answer in YES or NO\n"
+        printf 'Answer in YES or NO\n'
         ;;
     esac
 done
