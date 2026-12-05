@@ -17,15 +17,6 @@ function clone_repo() {
     fi
 }
 
-dot_dir="$HOME/.dotfiles"
-if [[ ! -d "$dot_dir/.git" ]]; then
-    gh repo clone dotfiles "$dot_dir"
-fi
-
-if ! git -C "$dot_dir" show-ref --verify --quiet refs/heads/dev; then
-    git -C "$dot_dir" checkout -b dev
-fi
-
 dev="$HOME/dev"
 clone_repo "$dev" c-course
 clone_repo "$dev" dsa

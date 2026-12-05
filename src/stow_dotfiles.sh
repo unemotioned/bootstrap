@@ -6,11 +6,6 @@ master_dir="$(cd "${script_dir}/.." && pwd)"
 
 sudo pacman -S --noconfirm --needed stow
 
-dot_dir="$HOME/.dotfiles"
-if [ ! -d "$dot_dir" ]; then
-    git clone https://github.com/unemotioned/dotfiles.git "$dot_dir"
-fi
-
 rm -rf ~/.config/hypr
 rm -rf ~/.config/kitty
 rm -rf ~/.local/share/applications
@@ -19,29 +14,43 @@ mkdir -p ~/.local/share/applications
 mkdir -p ~/Pictures/Screenshots
 mkdir -p ~/.vim
 
+dot_dir="$HOME/.dotfiles"
+if [[ ! -d "$dot_dir/.git" ]]; then
+    gh repo clone dotfiles "$dot_dir"
+fi
+
 cd "$dot_dir"
 
-stow --restow bat
-stow --restow btop
-stow --restow fastfetch
-# stow --restow fish
-stow --restow foot
-stow --restow git
-stow --restow hypr
-stow --restow icons
-stow --restow kitty
-stow --restow lazygit
-stow --restow nvim
-stow --restow satty
-stow --restow sessionizer
-# stow --restow starship
-stow --restow tmux
-stow --restow wallpapers
-stow --restow waybar
-stow --restow wlogout
-stow --restow wofi
-stow --restow yazi
-stow --restow zsh
+if ! git -C "$dot_dir" show-ref --verify --quiet refs/heads/dev; then
+    git -C "$dot_dir" checkout -b dev
+fi
+
+dots=(
+    bat
+    btop
+    fastfetch
+    foot
+    git
+    hypr
+    icons
+    kitty
+    lazygit
+    nvim
+    satty
+    sessionizer
+    tmux
+    wallpapers
+    waybar
+    wlogout
+    wofi
+    yazi
+    zsh
+)
+
+# fish
+# starship
+
+stow --restow "${dots[@]}"
 
 stow --restow --adopt applications
 stow --restow --adopt vim
