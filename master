@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+clear -x
+printf '=================\n'
+printf '=== Mac Strap ===\n'
+printf '=================\n\n'
+
+. ./src/install_homebrew.sh
+
+. ./src/faster_keyrepeat.sh
+. ./src/remove_screenshot_shadow.sh
+. ./src/touch_hushlogin.sh
+
+. ./src/create_dock_seperator.sh
+. ./src/hide_dock.sh
+. ./src/killall_dock.sh
+
+. ./src/install_cask.sh
+. ./src/install_fonts.sh
+. ./src/install_formula.sh
+. ./src/setup_devel.sh
+
+. ./src/install_aerospace.sh
+. ./src/install_nvim.sh
+. ./src/install_yazi.sh
+
+. ./src/install_caldigit_driver.sh
+# . ./src/install_zmk_build_deps.sh
+
+. ./src/install_gh.sh
+. ./src/install_opencode.sh
+. ./src/install_toofan.sh
+
+. ./src/clone_repos.sh
+. ./src/stow_dotfiles.sh
+
+. ./src/install_mas.sh
+. ./src/install_from_appstore.sh
+
+. ./src/download_alacritty.sh
+. ./src/download_keyboardcleantool.sh
+
+. ./src/prompt_reboot.sh
+
+exit 0
