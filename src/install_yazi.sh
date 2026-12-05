@@ -1,11 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-source "$script_dir/utils/utils.sh"
-
-# shellcheck disable=SC2034
-install=(
+pkgs=(
     yazi
     7zip
     jq
@@ -18,4 +14,4 @@ install=(
     imagemagick
 )
 
-install_pkgs install
+yay -S --noconform --needed "${pkgs[@]}"

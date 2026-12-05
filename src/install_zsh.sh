@@ -1,11 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-source "$script_dir/utils/utils.sh"
-
-# shellcheck disable=SC2034
-install=(
+pkgs=(
     oh-my-zsh-git
     zsh
     zsh-autosuggestions
@@ -13,7 +9,7 @@ install=(
     zsh-theme-powerlevel10k
 )
 
-install_pkgs install
+yay -S --noconfirm --needed "${pkgs[@]}"
 
 # `$ which zsh` returns "/usr/sbin/zsh" which does not work with `chsh`
 zsh="/usr/bin/zsh"

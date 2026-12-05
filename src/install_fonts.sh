@@ -1,11 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-source "$script_dir/utils/utils.sh"
-
-# shellcheck disable=SC2034
-install=(
+pkgs=(
     adobe-source-han-sans-kr-fonts
     adobe-source-han-serif-kr-fonts
     noto-fonts-cjk
@@ -17,6 +13,6 @@ install=(
     ttf-jetbrains-mono-nerd
 )
 
-install_pkgs install
+yay -S --noconfirm --needed "${pkgs[@]}"
 
 fc-cache -fv

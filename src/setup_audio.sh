@@ -1,11 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-source "$script_dir/utils/utils.sh"
-
-# shellcheck disable=SC2034
-install=(
+pkgs=(
     bolt # audio out by thunderbolt
     pavucontrol
     pipewire-audio
@@ -14,6 +10,6 @@ install=(
     wireplumber
 )
 
-install_pkgs install
+yay -S --noconfirm --needed "${pkgs[@]}"
 
 systemctl --user enable pipewire pipewire-pulse wireplumber

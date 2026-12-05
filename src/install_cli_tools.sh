@@ -1,11 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-source "$script_dir/utils/utils.sh"
-
-# shellcheck disable=SC2034
-install=(
+pkgs=(
     bat
     eza
     fd
@@ -21,4 +17,4 @@ install=(
     wikiman
 )
 
-install_pkgs install
+yay -S --noconfirm --needed "${pkgs[@]}"

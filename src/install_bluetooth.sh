@@ -1,16 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-source "$script_dir/utils/utils.sh"
-
-# shellcheck disable=SC2034
-install=(
+pkgs=(
     bluez
     bluez-utils
     bluetui
 )
 
-install_pkgs install
+yay -S --noconform --needed "${pkgs[@]}"
 
 sudo systemctl enable bluetooth.service

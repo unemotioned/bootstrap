@@ -90,11 +90,7 @@ yay --noconfirm
 # === Install Everything ===
 # ==========================
 
-function install_pkgs() {
-    yay -S --noconfirm --needed "$@"
-}
-
-packages=(
+pkgs=(
     7zip
     adobe-source-han-sans-kr-fonts
     adobe-source-han-serif-kr-fonts
@@ -218,7 +214,7 @@ packages=(
     zsh-theme-powerlevel10k
 )
 
-install_pkgs "${packages[@]}"
+yay -S --noconfirm --needed "${pkgs[@]}"
 
 # === TPM ===
 tpm_dir="$HOME/.tmux/plugins/tpm"
