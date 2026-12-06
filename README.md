@@ -130,7 +130,6 @@ Packages that can be installed with `pacman`.
 - noto-fonts-emoji
 - noto-fonts-extra
 - npm
-- ntfs-3g
 - opencode
 - os-prober
 - pacman-contrib

@@ -13,7 +13,7 @@ declare -A options=(
     [GRUB_DISABLE_OS_PROBER]=false
 )
 
-sudo pacman -S --noconfirm --needed os-prober ntfs-3g
+sudo pacman -S --noconfirm --needed os-prober
 
 for key in "${!options[@]}"; do
     value="${options[$key]}"
