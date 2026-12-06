@@ -161,6 +161,7 @@ Packages that can be installed with `pacman`.
 - unzip
 - vim
 - waybar
+- wget
 - wikiman
 - wireplumber
 - wl-clipboard

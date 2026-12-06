@@ -197,6 +197,7 @@ pkgs=(
     vscodium-bin
     walker-bin
     waybar
+    wget
     wikiman
     wireplumber
     wl-clipboard

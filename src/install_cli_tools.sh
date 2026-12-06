@@ -14,6 +14,7 @@ pkgs=(
     man-db
     man-pages
     tealdeer
+    wget
     wikiman
 )
 
