@@ -346,6 +346,108 @@ cp "$script_dir"/assets/mpd/mpd.conf "$mpd_dir"
 
 systemctl --user enable mpd.socket
 
+# === ZSH ===
+zsh="/usr/bin/zsh"
+if [[ "$SHELL" != "$zsh" ]]; then
+    clear -x
+    chsh -s "$zsh"
+fi
+
+# === Fprint ===
+function register_this {
+    while true; do
+        finger=''
+
+        while true; do
+            printf 'Which finger to register?\n\n'
+
+            printf 'a: left-little-finger\n'
+            printf 's: left-ring-finger\n'
+            printf 'd: left-middle-finger\n'
+            printf 'f: left-index-finger\n'
+            printf 'g: left-thumb\n\n'
+
+            printf 'h: right-thumb\n'
+            printf 'j: right-index-finger\n'
+            printf 'k: right-middle-finger\n'
+            printf 'l: right-ring-finger\n'
+            printf ';: right-little-finger\n\n'
+            read -rp 'Choose wisely: ' answer
+
+            case "$answer" in
+            a) finger='left-little-finger' ;;
+            s) finger='left-ring-finger' ;;
+            d) finger='left-middle-finger' ;;
+            f) finger='left-index-finger' ;;
+            g) finger='left-thumb' ;;
+            h) finger='right-thumb' ;;
+            j) finger='right-index-finger' ;;
+            k) finger='right-middle-finger' ;;
+            l) finger='right-ring-finger' ;;
+            ';') finger='right-little-finger' ;;
+            *)
+                printf '%s\n' "Invalid selection: $answer"
+                continue
+                ;;
+            esac
+            break
+        done
+        printf '%s\n' "You've chosen: $finger"
+
+        sudo fprintd-enroll -f "$finger" "$USER"
+        sudo fprintd-verify -f "$finger" "$USER" || true
+
+        while true; do
+            read -rp "Register another finger? [y/N]: " answer
+            if [ "${answer,,}" = y ]; then
+                break
+            elif [ "${answer,,}" = n ] || [ -z "$answer" ]; then
+                break 2
+            else
+                printf 'Answer in YES or NO\n'
+            fi
+        done
+
+    done
+}
+
+clear -x
+while true; do
+    read -rp 'Do you have to have your hands registered as lethal weapons? [Y/n]: ' answer
+
+    if [[ "${answer,,}" = y ]] || [[ -z "$answer" ]]; then
+        register_this
+        break
+    elif [[ "${answer,,}" = n ]]; then
+        printf 'Skipping fprint ...\n'
+        break
+    else
+        printf 'Answer in YES or NO\n'
+    fi
+done
+
+# === Github ===
+if ! gh auth status &>/dev/null; then
+    clear -x
+    gh auth login
+fi
+
+# === Opencode ===
+clear -x
+while true; do
+    read -rp 'Add opencode provider? [Y/n]: ' answer
+
+    if [[ "${answer,,}" = y ]] || [[ -z "$answer" ]]; then
+        opencode auth login
+        break
+    elif [[ "${answer,,}" = n ]]; then
+        printf 'Skipping opencode setup ...\n'
+        break
+    else
+        printf 'Answer in YES or NO\n'
+    fi
+done
+
 # === Clone Repos ===
 function clone_repo() {
     local dest="$1"
@@ -472,112 +574,6 @@ for dir in "${dirs[@]}"; do
         printf '%s\n' "Added '$path' to zoxide."
     else
         printf '%s\n' "'$path' does not exists."
-    fi
-done
-
-# ==========================
-# === Interaction Needed ===
-# ==========================
-
-# === ZSH ===
-zsh="/usr/bin/zsh"
-if [[ "$SHELL" != "$zsh" ]]; then
-    clear -x
-    chsh -s "$zsh"
-fi
-
-# === Fprint ===
-function register_this {
-    while true; do
-        finger=''
-
-        while true; do
-            printf 'Which finger to register?\n\n'
-
-            printf 'a: left-little-finger\n'
-            printf 's: left-ring-finger\n'
-            printf 'd: left-middle-finger\n'
-            printf 'f: left-index-finger\n'
-            printf 'g: left-thumb\n\n'
-
-            printf 'h: right-thumb\n'
-            printf 'j: right-index-finger\n'
-            printf 'k: right-middle-finger\n'
-            printf 'l: right-ring-finger\n'
-            printf ';: right-little-finger\n\n'
-            read -rp 'Choose wisely: ' answer
-
-            case "$answer" in
-            a) finger='left-little-finger' ;;
-            s) finger='left-ring-finger' ;;
-            d) finger='left-middle-finger' ;;
-            f) finger='left-index-finger' ;;
-            g) finger='left-thumb' ;;
-            h) finger='right-thumb' ;;
-            j) finger='right-index-finger' ;;
-            k) finger='right-middle-finger' ;;
-            l) finger='right-ring-finger' ;;
-            ';') finger='right-little-finger' ;;
-            *)
-                printf '%s\n' "Invalid selection: $answer"
-                continue
-                ;;
-            esac
-            break
-        done
-        printf '%s\n' "You've chosen: $finger"
-
-        sudo fprintd-enroll -f "$finger" "$USER"
-        sudo fprintd-verify -f "$finger" "$USER" || true
-
-        while true; do
-            read -rp "Register another finger? [y/N]: " answer
-            if [ "${answer,,}" = y ]; then
-                break
-            elif [ "${answer,,}" = n ] || [ -z "$answer" ]; then
-                break 2
-            else
-                printf 'Answer in YES or NO\n'
-            fi
-        done
-
-    done
-}
-
-clear -x
-while true; do
-    read -rp 'Do you have to have your hands registered as lethal weapons? [Y/n]: ' answer
-
-    if [[ "${answer,,}" = y ]] || [[ -z "$answer" ]]; then
-        register_this
-        break
-    elif [[ "${answer,,}" = n ]]; then
-        printf 'Skipping fprint ...\n'
-        break
-    else
-        printf 'Answer in YES or NO\n'
-    fi
-done
-
-# === Github ===
-if ! gh auth status &>/dev/null; then
-    clear -x
-    gh auth login
-fi
-
-# === Opencode ===
-clear -x
-while true; do
-    read -rp 'Add opencode provider? [Y/n]: ' answer
-
-    if [[ "${answer,,}" = y ]] || [[ -z "$answer" ]]; then
-        opencode auth login
-        break
-    elif [[ "${answer,,}" = n ]]; then
-        printf 'Skipping opencode setup ...\n'
-        break
-    else
-        printf 'Answer in YES or NO\n'
     fi
 done
 
