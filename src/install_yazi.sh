@@ -14,4 +14,4 @@ pkgs=(
     imagemagick
 )
 
-yay -S --noconform --needed "${pkgs[@]}"
+yay -S --noconfirm --needed "${pkgs[@]}"

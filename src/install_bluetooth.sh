@@ -7,6 +7,6 @@ pkgs=(
     bluetui
 )
 
-yay -S --noconform --needed "${pkgs[@]}"
+yay -S --noconfirm --needed "${pkgs[@]}"
 
 sudo systemctl enable bluetooth.service

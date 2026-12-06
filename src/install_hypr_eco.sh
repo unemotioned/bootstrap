@@ -16,6 +16,6 @@ pkgs=(
     wofi
 )
 
-yay -S --noconform --needed "${pkgs[@]}"
+yay -S --noconfirm --needed "${pkgs[@]}"
 
 systemctl --user enable --now hyprpolkitagent.service
