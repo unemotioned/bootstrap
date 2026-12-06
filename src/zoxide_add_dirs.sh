@@ -5,10 +5,16 @@ dirs=(
     .config
     .config/fastfetch
     .config/foot
+    .config/git
     .config/hypr
     .config/kitty
+    .config/lazygit
     .config/nvim
+    .config/satty
     .config/waybar
+    .config/wlogout
+    .config/wofi
+    .config/yazi
     .dotfiles
     .local
     .local/scripts
@@ -19,10 +25,21 @@ dirs=(
     Pictures/Wallpapers
     dev
     dev/bootstrap
+    dev/c-course
+    dev/c-string
+    dev/dsa
+    dev/english-test
+    dev/guessing-game.rs
+    dev/my-website
+    dev/student-grader
+    dev/video-jumper
     playground
     playground/tistory
     repo
     zmk
+    zmk/charybdis-zmk
+    zmk/corne-zmk
+    zmk/tempest-zmk
 )
 
 for dir in "${dirs[@]}"; do
