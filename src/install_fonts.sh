@@ -8,9 +8,11 @@ pkgs=(
     noto-fonts-emoji
     noto-fonts-extra
     ttf-d2coding-nerd
+    ttf-dejavu
     ttf-google-sans-flex-variable
     ttf-iosevka-nerd
     ttf-jetbrains-mono-nerd
+    ttf-liberation
 )
 
 yay -S --noconfirm --needed "${pkgs[@]}"

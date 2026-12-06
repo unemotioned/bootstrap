@@ -155,8 +155,10 @@ Packages that can be installed with `pacman`.
 - tealdeer
 - tmux
 - tree-sitter-cli
+- ttf-dejavu
 - ttf-iosevka-nerd
 - ttf-jetbrains-mono-nerd
+- ttf-liberation
 - unzip
 - vim
 - waybar

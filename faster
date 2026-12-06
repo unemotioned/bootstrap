@@ -188,9 +188,11 @@ pkgs=(
     toofan-bin
     tree-sitter-cli
     ttf-d2coding-nerd
+    ttf-dejavu
     ttf-google-sans-flex-variable
     ttf-iosevka-nerd
     ttf-jetbrains-mono-nerd
+    ttf-liberation
     unzip
     vim
     vscodium-bin
