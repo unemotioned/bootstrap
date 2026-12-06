@@ -323,6 +323,9 @@ sudo systemctl enable paccache.timer
 # === Bluetooth ===
 sudo systemctl enable --now bluetooth.service
 
+# === FSTrim ===
+sudo systemctl enable --now fstrim.timer
+
 # === Hyprpolkit ===
 systemctl --user enable --now hyprpolkitagent.service
 

@@ -13,6 +13,7 @@ NAME='unemotioned'
 . ./src/install_ly.sh
 . ./src/install_linux_headers.sh
 . ./src/install_bluetooth.sh
+. ./src/fstrim.sh
 
 # Desktop
 . ./src/setup_audio.sh
