@@ -14,6 +14,7 @@ pkgs=(
     wl-clipboard
     wlogout
     wofi
+    inotify-tools # for reloading waybar
 )
 
 yay -S --noconfirm --needed "${pkgs[@]}"

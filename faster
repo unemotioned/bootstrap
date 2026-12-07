@@ -138,6 +138,7 @@ pkgs=(
     hyprshutdown
     imagemagick
     impala
+    inotify-tools
     iwd
     jdk25-openjdk
     jq

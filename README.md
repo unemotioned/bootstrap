@@ -109,6 +109,7 @@ Packages that can be installed with `pacman`.
 - hyprshutdown
 - imagemagick
 - impala
+- inotify-tools
 - iwd
 - jdk25-openjdk
 - jq
