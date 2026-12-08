@@ -89,8 +89,6 @@ if [[ ! -d "$yay" ]]; then
     cd "$script_dir"
 fi
 
-yay -Syu --noconfirm
-
 # ==========================
 # === Install Everything ===
 # ==========================
@@ -222,7 +220,7 @@ pkgs=(
     zsh-theme-powerlevel10k
 )
 
-yay -S --noconfirm --needed "${pkgs[@]}"
+yay -Syyu --noconfirm --needed "${pkgs[@]}"
 
 # === TPM ===
 tpm_dir="$HOME/.tmux/plugins/tpm"

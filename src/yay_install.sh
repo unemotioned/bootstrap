@@ -25,4 +25,4 @@ if [[ ! -d "$yay" ]]; then
     cd "$master_dir"
 fi
 
-yay -Syu --noconfirm
+yay --noconfirm
