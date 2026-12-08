@@ -8,9 +8,7 @@ if ! systemctl is-enabled --quiet power-profiles-daemon; then
 fi
 
 status="$(powerprofilesctl get)"
-
 mode='performance' # power-saver | balanced | performance
-
 if [[ "$status" != "$mode" ]]; then
     powerprofilesctl set "$mode"
 fi

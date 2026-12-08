@@ -47,9 +47,6 @@ dots=(
     zsh
 )
 
-# fish
-# starship
-
 stow --restow "${dots[@]}"
 
 stow --restow --adopt applications
