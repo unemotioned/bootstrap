@@ -49,6 +49,6 @@ for dir in "${dirs[@]}"; do
         zoxide add "$path"
         printf '%s\n' "Added '$path' to zoxide."
     else
-        printf '%s\n' "'$path' does not exists."
+        printf '%s\n' "'$path' does not exist."
     fi
 done
