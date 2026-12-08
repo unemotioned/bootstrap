@@ -401,9 +401,9 @@ function register_this {
 
         while true; do
             read -rp "Register another finger? [y/N]: " answer
-            if [ "${answer,,}" = y ]; then
+            if [[ "${answer,,}" == y ]]; then
                 break
-            elif [ "${answer,,}" = n ] || [ -z "$answer" ]; then
+            elif [[ "${answer,,}" == n ]] || [[ -z "$answer" ]]; then
                 break 2
             else
                 printf 'Answer in YES or NO\n'
@@ -417,10 +417,10 @@ clear -x
 while true; do
     read -rp 'Do you have to have your hands registered as lethal weapons? [Y/n]: ' answer
 
-    if [[ "${answer,,}" = y ]] || [[ -z "$answer" ]]; then
+    if [[ "${answer,,}" == y ]] || [[ -z "$answer" ]]; then
         register_this
         break
-    elif [[ "${answer,,}" = n ]]; then
+    elif [[ "${answer,,}" == n ]]; then
         printf 'Skipping fprint ...\n'
         break
     else
@@ -439,10 +439,10 @@ clear -x
 while true; do
     read -rp 'Add opencode provider? [Y/n]: ' answer
 
-    if [[ "${answer,,}" = y ]] || [[ -z "$answer" ]]; then
+    if [[ "${answer,,}" == y ]] || [[ -z "$answer" ]]; then
         opencode auth login
         break
-    elif [[ "${answer,,}" = n ]]; then
+    elif [[ "${answer,,}" == n ]]; then
         printf 'Skipping opencode setup ...\n'
         break
     else
@@ -498,7 +498,7 @@ clone_repo "$zmk_dir" charybdis-zmk
 clone_repo "$zmk_dir" corne-zmk
 clone_repo "$zmk_dir" tempest-zmk
 
-if [ ! -d "$HOME/qmk_firmware" ]; then
+if [[ ! -d "$HOME/qmk_firmware" ]]; then
     gh repo clone qmk_firmware "$HOME/qmk_firmware" -- --recurse-submodule
 fi
 

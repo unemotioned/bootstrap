@@ -52,9 +52,9 @@ function register_this {
 
         while true; do
             read -rp "Do you want to register another finger? [y/N]: " answer
-            if [ "${answer,,}" = y ]; then
+            if [[ "${answer,,}" == y ]]; then
                 break
-            elif [ "${answer,,}" = n ] || [ -z "$answer" ]; then
+            elif [[ "${answer,,}" == n ]] || [[ -z "$answer" ]]; then
                 break 2
             else
                 printf "It's a simple question.\n"
@@ -69,10 +69,10 @@ while true; do
     # Breaking Bad Season 4
     read -rp 'Do you have to have your hands registered as lethal weapons? [Y/n]: ' answer
 
-    if [[ "${answer,,}" = y ]] || [[ -z "$answer" ]]; then
+    if [[ "${answer,,}" == y ]] || [[ -z "$answer" ]]; then
         register_this
         break
-    elif [[ "${answer,,}" = n ]]; then
+    elif [[ "${answer,,}" == n ]]; then
         printf 'Skipping finger print registration...\n'
         break
     else

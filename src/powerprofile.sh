@@ -11,6 +11,6 @@ status="$(powerprofilesctl get)"
 
 mode='performance' # power-saver | balanced | performance
 
-if [[ ! "$status" = "$mode" ]]; then
+if [[ ! "$status" == "$mode" ]]; then
     powerprofilesctl set "$mode"
 fi
