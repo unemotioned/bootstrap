@@ -2,6 +2,7 @@
 set -euo pipefail
 
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+NAME='unemotioned'
 
 # ===================
 # === Preparation ===
@@ -21,7 +22,9 @@ fi
 # === Sort Mirrors ===
 mirror='/etc/pacman.d/mirrorlist'
 
-sudo pacman -S --noconfirm --needed reflector
+if ! command -v reflector &>/dev/null; then
+    sudo pacman -S --noconfirm --needed reflector
+fi
 
 clear -x
 while true; do
@@ -55,7 +58,9 @@ mode='performance' # power-saver | balanced | performance
 
 sudo pacman -S --noconfirm --needed power-profiles-daemon python-gobject
 
-sudo systemctl enable --now power-profiles-daemon
+if ! systemctl is-enabled --quiet power-profiles-daemon; then
+    sudo systemctl enable --now power-profiles-daemon
+fi
 status="$(powerprofilesctl get)"
 
 if [[ "$status" != "$mode" ]]; then
@@ -84,7 +89,7 @@ if [[ ! -d "$yay" ]]; then
     cd "$script_dir"
 fi
 
-yay --noconfirm
+yay -Syu --noconfirm
 
 # ==========================
 # === Install Everything ===
@@ -312,7 +317,9 @@ if [[ ! -f "$kb" ]]; then
     sudo cp "$asset_dir/keyd/kb.conf" "$keyd_dir"
 fi
 
-sudo systemctl enable --now keyd
+if ! systemctl is-active --quiet keyd; then
+    sudo systemctl enable --now keyd
+fi
 
 # === Font Cache ===
 fc-cache -fv
@@ -340,11 +347,11 @@ xdg-user-dirs-update
 systemctl --user enable pipewire pipewire-pulse wireplumber
 
 # === MPD ===
-mpd_dir="$HOME"/.config/mpd
+mpd_dir="$HOME/.config/mpd"
 
-mkdir -p "$mpd_dir" "$HOME"/Music/Playlists "$HOME"/.local/share/mpd/database
+mkdir -p "$mpd_dir" "$HOME/Music/Playlists" "$HOME/.local/share/mpd/database"
 
-cp "$script_dir"/assets/mpd/mpd.conf "$mpd_dir"
+cp "$script_dir/assets/mpd/mpd.conf" "$mpd_dir"
 
 systemctl --user enable mpd.socket
 
@@ -396,17 +403,20 @@ function register_this {
         done
         printf '%s\n' "You've chosen: $finger"
 
+        # register fingerprint
         sudo fprintd-enroll -f "$finger" "$USER"
+        printf '\n'
+        # check
         sudo fprintd-verify -f "$finger" "$USER" || true
 
         while true; do
-            read -rp "Register another finger? [y/N]: " answer
+            read -rp "Do you want to register another finger? [y/N]: " answer
             if [[ "${answer,,}" == y ]]; then
                 break
             elif [[ "${answer,,}" == n ]] || [[ -z "$answer" ]]; then
                 break 2
             else
-                printf 'Answer in YES or NO\n'
+                printf "It's a simple question.\n"
             fi
         done
 
@@ -415,13 +425,14 @@ function register_this {
 
 clear -x
 while true; do
+    # Breaking Bad Season 4
     read -rp 'Do you have to have your hands registered as lethal weapons? [Y/n]: ' answer
 
     if [[ "${answer,,}" == y ]] || [[ -z "$answer" ]]; then
         register_this
         break
     elif [[ "${answer,,}" == n ]]; then
-        printf 'Skipping fprint ...\n'
+        printf 'Skipping finger print registration...\n'
         break
     else
         printf 'Answer in YES or NO\n'
@@ -459,7 +470,7 @@ function clone_repo() {
     mkdir -p "$dest"
 
     if [[ ! -d "$target/.git" ]]; then
-        gh repo clone "$repo" "$target"
+        gh repo clone "$NAME/$repo" "$target"
     fi
 
     if ! git -C "$target" show-ref --verify --quiet refs/heads/dev; then
@@ -592,7 +603,7 @@ for dir in "${dirs[@]}"; do
         zoxide add "$path"
         printf '%s\n' "Added '$path' to zoxide."
     else
-        printf '%s\n' "'$path' does not exists."
+        printf '%s\n' "'$path' does not exist."
     fi
 done
 
