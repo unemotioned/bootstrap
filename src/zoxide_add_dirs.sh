@@ -3,19 +3,20 @@ set -euo pipefail
 
 dirs=(
     .config
-    .config/fastfetch
-    .config/git
     .config/alacritty
-    .config/wezterm
+    .config/fastfetch
     .config/ghostty
-    .config/rex
+    .config/git
     .config/kitty
     .config/lazygit
     .config/nvim
+    .config/rex
+    .config/wezterm
     .config/yazi
     .dotfiles
     .local
     .local/scripts
+    Desktop
     Documents
     Downloads
     dev
