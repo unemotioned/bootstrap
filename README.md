@@ -5,11 +5,12 @@ BASH scripts for setting up [Arch Linux](https://archlinux.org/) and
 
 **My workflow**: `Arch` + `Hyprland` + `Foot` + `Tmux` + `Neovim`
 
-## Reference
+## See also
 
 - [You installed Omarchy, Now What? - typecraft](https://www.youtube.com/watch?v=d23jFJmcaMI)
+- [Macstrap - Bootstrap for macOS](https://github.com/unemotioned/bootstrap/tree/macstrap)
 
-## Table of Contents
+## Table of contents
 
 - [Prerequisite](#prerequisite)
 - [Run](#run)
