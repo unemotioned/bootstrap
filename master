@@ -20,6 +20,7 @@ printf '=================\n\n'
 . ./src/install_fonts.sh
 . ./src/install_formula.sh
 . ./src/setup_devel.sh
+. ./src/install_rust.sh
 
 . ./src/install_aerospace.sh
 . ./src/install_nvim.sh

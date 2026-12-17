@@ -13,7 +13,6 @@ pkgs=(
     openjdk@25
     pnpm
     ruff
-    rustup
     shfmt
     stylua
     yarn
@@ -22,5 +21,3 @@ pkgs=(
 )
 
 brew install "${pkgs[@]}"
-
-rustup default stable
