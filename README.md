@@ -147,7 +147,6 @@ Packages that can be installed with `pacman`.
 - resvg
 - ripgrep
 - rmpc
-- rustup
 - satty
 - shellcheck
 - shfmt
