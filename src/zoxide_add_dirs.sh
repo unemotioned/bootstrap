@@ -25,11 +25,8 @@ dirs=(
     Pictures/Wallpapers
     dev
     dev/bootstrap
-    dev/c-course
-    dev/c-string
     dev/dsa
     dev/english-test
-    dev/guessing-game.rs
     dev/my-website
     dev/student-grader
     dev/video-jumper

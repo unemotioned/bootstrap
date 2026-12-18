@@ -18,10 +18,8 @@ function clone_repo() {
 }
 
 dev="$HOME/dev"
-clone_repo "$dev" c-course
 clone_repo "$dev" dsa
 clone_repo "$dev" english-test
-clone_repo "$dev" guessing-game.rs
 clone_repo "$dev" my-website
 clone_repo "$dev" student-grader
 clone_repo "$dev" video-jumper

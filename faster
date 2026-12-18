@@ -487,10 +487,8 @@ if ! git -C "$dot_dir" show-ref --verify --quiet refs/heads/dev; then
 fi
 
 dev="$HOME/dev"
-clone_repo "$dev" c-course
 clone_repo "$dev" dsa
 clone_repo "$dev" english-test
-clone_repo "$dev" guessing-game.rs
 clone_repo "$dev" my-website
 clone_repo "$dev" student-grader
 clone_repo "$dev" video-jumper
@@ -578,11 +576,8 @@ dirs=(
     Pictures/Wallpapers
     dev
     dev/bootstrap
-    dev/c-course
-    dev/c-string
     dev/dsa
     dev/english-test
-    dev/guessing-game.rs
     dev/my-website
     dev/student-grader
     dev/video-jumper
