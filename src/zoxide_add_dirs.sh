@@ -21,12 +21,9 @@ dirs=(
     Downloads
     dev
     dev/bootstrap
-    dev/c-course
-    dev/c-string
     dev/code-searcher
     dev/dsa
     dev/english-test
-    dev/guessing-game.rs
     dev/my-website
     dev/student-grader
     dev/video-jumper
