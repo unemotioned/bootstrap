@@ -30,8 +30,6 @@ pkgs=(
     wget
     yazi
     zoxide
-    zsh-autosuggestions
-    zsh-fast-syntax-highlighting
 )
 
 brew install --formula "${pkgs[@]}"

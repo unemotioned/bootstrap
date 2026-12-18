@@ -19,6 +19,7 @@ printf '=================\n\n'
 . ./src/install_cask.sh
 . ./src/install_fonts.sh
 . ./src/install_formula.sh
+. ./src/install_zsh_plugins.sh
 . ./src/setup_devel.sh
 . ./src/install_rust.sh
 
