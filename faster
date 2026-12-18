@@ -108,6 +108,7 @@ pkgs=(
     catppuccin-gtk-theme-mocha
     cava
     chafa
+    clangd
     dhcpcd
     discord
     elephant-bluetooth
@@ -180,8 +181,6 @@ pkgs=(
     ripgrep
     rmpc
     satty
-    shellcheck
-    shfmt
     sof-firmware
     stow
     tealdeer

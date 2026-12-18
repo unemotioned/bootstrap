@@ -82,6 +82,7 @@ Packages that can be installed with `pacman`.
 - btop
 - cava
 - chafa
+- clangd
 - dhcpcd
 - discord
 - eza
@@ -148,8 +149,6 @@ Packages that can be installed with `pacman`.
 - ripgrep
 - rmpc
 - satty
-- shellcheck
-- shfmt
 - sof-firmware
 - stow
 - tealdeer
