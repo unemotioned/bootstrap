@@ -175,7 +175,6 @@ Packages that can be installed with `pacman`.
 - yazi
 - zoxide
 - zsh
-- zsh-autosuggestions
 
 [Back to Core/Extra Header](#coreextra)
 
@@ -196,7 +195,6 @@ Packages that can only be installed from `AUR` repository.
 - elephant-websearch
 - fish
 - localsend-bin
-- oh-my-zsh-git
 - starship
 - toofan-bin
 - ttf-d2coding-nerd
@@ -204,12 +202,13 @@ Packages that can only be installed from `AUR` repository.
 - vscodium-bin
 - walker-bin
 - wlogout
-- zsh-fast-syntax-highlighting
-- zsh-theme-powerlevel10k
 
 ### Build from source
 
 - brillo
+- powerlevel10k
 - tpm
 - vim-plug
 - yay
+- zsh-autosuggeestion
+- zsh-fast-syntax-highlighting

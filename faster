@@ -164,7 +164,6 @@ pkgs=(
     noto-fonts-emoji
     noto-fonts-extra
     npm
-    oh-my-zsh-git
     opencode
     os-prober
     pacman-contrib
@@ -214,10 +213,12 @@ pkgs=(
     yazi
     zoxide
     zsh
-    zsh-autosuggestions
-    zsh-fast-syntax-highlighting
-    zsh-theme-powerlevel10k
 )
+
+# === ZSH plugins ===
+git clone --depth=1 https://github.com/romkatv/powerlevel10k.git "$HOME/.zsh/powerlevel10k"
+git clone --depth=1 https://github.com/zsh-users/zsh-autosuggestions "$HOME/.zsh/zsh-autosuggestions"
+git clone --depth=1 https://github.com/zdharma-continuum/fast-syntax-highlighting.git "$HOME/.zsh/fast-syntax-highlighting"
 
 yay -Syyu --noconfirm --needed "${pkgs[@]}"
 
