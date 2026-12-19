@@ -38,6 +38,7 @@ NAME='unemotioned'
 # . ./src/install_fish.sh
 # . ./src/install_starship.sh
 . ./src/install_zsh.sh
+. ./src/install_zsh_plugins.sh
 . ./src/install_cli_tools.sh
 . ./src/zoxide_add_dirs.sh
 . ./src/install_vim.sh
