@@ -211,3 +211,4 @@ Packages that can only be installed from `AUR` repository.
 - yay
 - zsh-autosuggeestion
 - zsh-fast-syntax-highlighting
+- zsh-history-substring-search
