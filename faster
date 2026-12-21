@@ -507,7 +507,6 @@ clone_repo "$playground" tistory
 repo="$HOME/repo"
 clone_repo "$repo" stealth.nvim
 clone_repo "$repo" tmux-tokyo-night
-clone_repo "$repo" tokyonight.nvim
 
 zmk_dir="$HOME/zmk"
 clone_repo "$zmk_dir" charybdis-zmk
