@@ -36,6 +36,7 @@ printf '=================\n\n'
 
 . ./src/clone_repos.sh
 . ./src/stow_dotfiles.sh
+. ./src/copy_kitty_conf.sh
 
 . ./src/install_mas.sh
 . ./src/install_from_appstore.sh
