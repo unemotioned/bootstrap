@@ -1,9 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if ! command -v reflector &>/dev/null; then
-    sudo pacman -S --noconfirm reflector
-fi
+sudo pacman -S --noconfirm --needed reflector
 
 mirror='/etc/pacman.d/mirrorlist'
 
