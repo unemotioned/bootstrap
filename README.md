@@ -158,6 +158,7 @@ Packages that can be installed with `pacman`.
 - ttf-iosevka-nerd
 - ttf-jetbrains-mono-nerd
 - ttf-liberation
+- ttf-nerd-fonts-symbols
 - unzip
 - vim
 - waybar

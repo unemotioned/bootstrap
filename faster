@@ -191,6 +191,7 @@ pkgs=(
     ttf-iosevka-nerd
     ttf-jetbrains-mono-nerd
     ttf-liberation
+    ttf-nerd-fonts-symbols
     unzip
     vim
     vscodium-bin

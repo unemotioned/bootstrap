@@ -13,6 +13,7 @@ pkgs=(
     ttf-iosevka-nerd
     ttf-jetbrains-mono-nerd
     ttf-liberation
+    ttf-nerd-fonts-symbols
 )
 
 yay -S --noconfirm --needed "${pkgs[@]}"
