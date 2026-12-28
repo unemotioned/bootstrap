@@ -29,6 +29,7 @@ printf '=================\n\n'
 . ./src/install_yazi.sh
 
 . ./src/install_caldigit_driver.sh
+. ./src/setup_qmk.sh
 
 . ./src/install_gh.sh
 . ./src/install_opencode.sh

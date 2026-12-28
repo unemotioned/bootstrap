@@ -35,7 +35,3 @@ zmk_dir="$HOME/zmk"
 clone_repo "$zmk_dir" charybdis-zmk
 clone_repo "$zmk_dir" corne-zmk
 clone_repo "$zmk_dir" tempest-zmk
-
-if [[ ! -d "$HOME/qmk_firmware" ]]; then
-    gh repo clone qmk_firmware "$HOME/qmk_firmware" -- --recurse-submodule
-fi
