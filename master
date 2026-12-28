@@ -25,6 +25,7 @@ printf '=================\n\n'
 
 . ./src/install_aerospace.sh
 . ./src/install_nvim.sh
+. ./src/install_vim.sh
 . ./src/install_yazi.sh
 
 . ./src/install_caldigit_driver.sh
