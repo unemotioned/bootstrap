@@ -14,6 +14,7 @@ pkgs=(
     font-monaspice-nerd-font
     font-roboto-mono-nerd-font
     font-symbols-only-nerd-font
+    fontconfig
 )
 
 brew install --cask "${pkgs[@]}"
