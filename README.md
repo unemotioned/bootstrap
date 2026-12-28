@@ -8,8 +8,12 @@ Bootstrap for macOS.
 
 ```sh
 git clone https://github.com/unemotioned/bootstrap.git
+
 cd bootstrap
-git checkout -b macstrap origin/macstrap
+
+git fetch origin
+git worktree add ../macstrap -b macstrap origin/macstrap
+
 ./master
 ```
 
