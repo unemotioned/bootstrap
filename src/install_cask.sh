@@ -5,6 +5,7 @@ pkgs=(
     aldente
     alt-tab
     balenaetcher
+    discord
     ghostty
     google-chrome
     hammerspoon
