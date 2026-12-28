@@ -13,6 +13,8 @@ while true; do
         for ((i = 0; i < count; i++)); do
             defaults write com.apple.dock persistent-apps -array-add '{"tile-type"="small-spacer-tile";}'
         done
+
+        break
     else
         printf 'Enter 0 or bigger integer.\n'
     fi
