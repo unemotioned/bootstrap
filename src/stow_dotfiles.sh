@@ -14,7 +14,8 @@ if ! git -C "$dot_dir" show-ref --verify --quiet refs/heads/dev; then
 fi
 
 rm -f ~/.gitconfig
-rm -f ~/.zshrc ~/.zprofile
+rm -f ~/.zshrc ~/.zprofile ~/.zshenv
+rm -f ~/.bashrc ~/.profile
 rm -rf ~/.cache/bat
 rm -rf ~/.local/share/applications
 mkdir -p ~/.local/share/applications
