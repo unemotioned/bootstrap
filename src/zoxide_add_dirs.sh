@@ -21,7 +21,6 @@ dirs=(
     Downloads
     dev
     dev/bootstrap
-    dev/code-searcher
     dev/dsa
     dev/english-test
     dev/my-website
