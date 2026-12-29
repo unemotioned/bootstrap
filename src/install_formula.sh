@@ -5,7 +5,6 @@ pkgs=(
     bash
     bat
     btop
-    chafa
     cmatrix
     curl
     eza
