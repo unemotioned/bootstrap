@@ -20,7 +20,6 @@ pkgs=(
     mole
     mpv
     neovim
-    onefetch
     opencode
     ripgrep
     stow
