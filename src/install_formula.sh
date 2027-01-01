@@ -12,7 +12,6 @@ pkgs=(
     fd
     fzf
     gh
-    git
     git-delta
     htop
     lazygit

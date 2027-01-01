@@ -6,7 +6,7 @@ printf '=================\n'
 printf '=== Mac Strap ===\n'
 printf '=================\n\n'
 
-. ./src/install_homebrew.sh
+. ./src/configure_git.sh
 
 . ./src/faster_keyrepeat.sh
 . ./src/remove_screenshot_shadow.sh
