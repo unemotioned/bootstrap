@@ -43,7 +43,7 @@ NAME='unemotioned'
 . ./src/zoxide_add_dirs.sh
 . ./src/install_vim.sh
 . ./src/install_nvim.sh
-# . ./src/config_git.sh
+. ./src/config_git.sh
 . ./src/install_gh.sh
 . ./src/install_opencode.sh
 . ./src/install_lazygit.sh
