@@ -9,6 +9,6 @@ pkgs=(
     fontconfig
 )
 
-brew install --cask "${pkgs[@]}"
+brew install "${pkgs[@]}"
 
 fc-cache -fv
