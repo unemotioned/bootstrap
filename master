@@ -12,7 +12,7 @@ printf '=================\n\n'
 . ./src/remove_screenshot_shadow.sh
 . ./src/touch_hushlogin.sh
 
-. ./src/create_dock_seperator.sh
+. ./src/create_dock_separator.sh
 . ./src/hide_dock.sh
 . ./src/killall_dock.sh
 
