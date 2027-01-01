@@ -16,8 +16,6 @@ pkgs=(
     shfmt
     stylua
     yarn
-    zig
-    zls
 )
 
 brew install "${pkgs[@]}"

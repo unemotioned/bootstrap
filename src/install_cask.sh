@@ -4,7 +4,6 @@ set -euo pipefail
 pkgs=(
     aldente
     alt-tab
-    balenaetcher
     discord
     ghostty
     google-chrome
@@ -22,7 +21,6 @@ pkgs=(
     rectangle
     vscodium
     wezterm@nightly
-    zed
 )
 
 brew install --cask "${pkgs[@]}"
