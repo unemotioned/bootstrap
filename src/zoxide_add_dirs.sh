@@ -29,6 +29,9 @@ dirs=(
     playground
     playground/tistory
     repo
+    sandbox
+    sandbox/ktb5-lemon-ai
+    sandbox/obsidian
     zmk
     zmk/charybdis-zmk
     zmk/corne-zmk

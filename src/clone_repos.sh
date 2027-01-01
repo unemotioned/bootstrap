@@ -31,6 +31,10 @@ repo="$HOME/repo"
 clone_repo "$repo" stealth.nvim
 clone_repo "$repo" tmux-tokyo-night
 
+sandbox="$HOME/sandbox"
+clone_repo "$sandbox" ktb5-lemon-ai
+clone_repo "$sandbox" obsidian
+
 zmk_dir="$HOME/zmk"
 clone_repo "$zmk_dir" charybdis-zmk
 clone_repo "$zmk_dir" corne-zmk
