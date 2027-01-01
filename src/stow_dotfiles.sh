@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-master_dir="$(cd "${script_dir}/.." && pwd)"
+script_dir="$(cd -- "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+master_dir="$(cd -- "${script_dir}/.." && pwd)"
 
 dot_dir="$HOME/.dotfiles"
 if [[ ! -d "$dot_dir/.git" ]]; then
