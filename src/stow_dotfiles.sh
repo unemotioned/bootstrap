@@ -13,7 +13,6 @@ if ! git -C "$dot_dir" show-ref --verify --quiet refs/heads/dev; then
     git -C "$dot_dir" checkout -b dev
 fi
 
-rm -f ~/.gitconfig
 rm -f ~/.zshrc ~/.zprofile ~/.zshenv
 rm -f ~/.bashrc ~/.profile
 rm -rf ~/.cache/bat
