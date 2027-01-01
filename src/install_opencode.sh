@@ -5,7 +5,6 @@ brew install opencode
 
 clear -x
 while true; do
-    printf '=============================\n'
     read -rp 'Add opencode provider? [Y/n]: ' answer
 
     if [[ "${answer,,}" = y ]] || [[ -z "$answer" ]]; then
