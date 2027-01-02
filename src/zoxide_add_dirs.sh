@@ -3,6 +3,7 @@ set -euo pipefail
 
 dirs=(
     .config
+    .config/aerospace
     .config/alacritty
     .config/fastfetch
     .config/ghostty
@@ -14,6 +15,7 @@ dirs=(
     .config/wezterm
     .config/yazi
     .dotfiles
+    .hammerspoon
     .local
     .local/scripts
     Desktop
